@@ -9,54 +9,77 @@
   <style>
     :root {
       --bg-base: #09070f;
-      --bg-card: #141022;
+      --bg-card: rgba(20, 16, 34, 0.92);
       --bg-sub: #0b0814;
-      --border-color: rgba(168, 85, 247, 0.28);
+      --border-color: rgba(168, 85, 247, 0.32);
       --accent: #9333ea;
       --accent-light: #c084fc;
       --accent-soft: rgba(147, 51, 234, 0.22);
-      --glow-top: rgba(126, 34, 206, 0.35);
+      --glow-top: radial-gradient(circle at 50% 0%, rgba(147, 51, 234, 0.38), transparent 72%);
+      --bg-pattern: none;
       --grad-from: #9333ea;
       --grad-to: #d946ef;
+      --card-radius: 18px;
+      --btn-radius: 12px;
+      --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --selected-extra: 0 0 24px rgba(168, 85, 247, 0.28);
     }
 
+    /* 테마 2: 사이버 네온 (각진 컷 + 그리드 패턴) */
     [data-theme="cyber"] {
-      --bg-base: #060913;
-      --bg-card: #0e1526;
-      --bg-sub: #070b17;
-      --border-color: rgba(56, 189, 248, 0.3);
-      --accent: #0284c7;
-      --accent-light: #38bdf8;
-      --accent-soft: rgba(2, 132, 199, 0.22);
-      --glow-top: rgba(14, 165, 233, 0.32);
-      --grad-from: #0284c7;
+      --bg-base: #050811;
+      --bg-card: rgba(11, 19, 38, 0.92);
+      --bg-sub: #060a14;
+      --border-color: rgba(34, 211, 238, 0.42);
+      --accent: #06b6d4;
+      --accent-light: #22d3ee;
+      --accent-soft: rgba(6, 182, 212, 0.16);
+      --glow-top: radial-gradient(ellipse at 50% -10%, rgba(34, 211, 238, 0.28), rgba(236, 72, 153, 0.14) 45%, transparent 75%);
+      --bg-pattern: linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      --grad-from: #06b6d4;
       --grad-to: #ec4899;
+      --card-radius: 6px;
+      --btn-radius: 4px;
+      --card-shadow: 0 0 0 1px rgba(34, 211, 238, 0.12), 0 10px 24px rgba(0, 0, 0, 0.6);
+      --selected-extra: 0 0 0 1px #22d3ee, 0 0 22px rgba(34, 211, 238, 0.35);
     }
 
+    /* 테마 3: 골드 갈라 (이중 금빛 프레임 + 대각선 텍스처) */
     [data-theme="gold"] {
-      --bg-base: #0b0906;
-      --bg-card: #18140e;
-      --bg-sub: #0e0b08;
-      --border-color: rgba(245, 158, 11, 0.32);
+      --bg-base: #0a0805;
+      --bg-card: rgba(24, 19, 12, 0.94);
+      --bg-sub: #0d0a06;
+      --border-color: rgba(251, 191, 36, 0.42);
       --accent: #d97706;
       --accent-light: #fbbf24;
-      --accent-soft: rgba(217, 119, 6, 0.22);
-      --glow-top: rgba(217, 119, 6, 0.28);
-      --grad-from: #d97706;
-      --grad-to: #fde047;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --glow-top: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.28), transparent 72%);
+      --bg-pattern: repeating-linear-gradient(135deg, rgba(251, 191, 36, 0.03) 0px, rgba(251, 191, 36, 0.03) 2px, transparent 2px, transparent 14px);
+      --grad-from: #b45309;
+      --grad-to: #fbbf24;
+      --card-radius: 14px;
+      --btn-radius: 10px;
+      --card-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.12), 0 10px 26px rgba(0, 0, 0, 0.6);
+      --selected-extra: inset 0 0 0 1px rgba(254, 240, 138, 0.45), 0 0 22px rgba(245, 158, 11, 0.28);
     }
 
+    /* 테마 4: 에메랄드 라운지 (도트 매트릭스 + 차분한 딥 그린) */
     [data-theme="emerald"] {
-      --bg-base: #060d0b;
-      --bg-card: #0e1c18;
-      --bg-sub: #07110e;
-      --border-color: rgba(16, 185, 129, 0.3);
-      --accent: #059669;
+      --bg-base: #050c0a;
+      --bg-card: rgba(11, 25, 21, 0.92);
+      --bg-sub: #07100d;
+      --border-color: rgba(52, 211, 153, 0.34);
+      --accent: #10b981;
       --accent-light: #34d399;
-      --accent-soft: rgba(5, 150, 105, 0.22);
-      --glow-top: rgba(16, 185, 129, 0.3);
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --glow-top: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.28), transparent 72%);
+      --bg-pattern: radial-gradient(rgba(52, 211, 153, 0.09) 1px, transparent 1px);
       --grad-from: #059669;
-      --grad-to: #2dd4bf;
+      --grad-to: #34d399;
+      --card-radius: 24px;
+      --btn-radius: 9999px;
+      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --selected-extra: 0 0 22px rgba(16, 185, 129, 0.28);
     }
 
     * {
@@ -66,28 +89,33 @@
 
     body {
       background-color: var(--bg-base);
+      background-image: var(--bg-pattern);
+      background-size: 22px 22px;
       color: #f4f4f8;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.3s ease;
+      transition: background-color 0.35s ease, color 0.25s ease;
     }
 
     .theme-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      transition: background-color 0.3s ease, border-color 0.25s ease, transform 0.15s ease;
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.3s ease, border-color 0.25s ease, border-radius 0.3s ease, transform 0.15s ease;
     }
 
     .theme-card-selected {
       background: linear-gradient(155deg, var(--accent-soft), var(--bg-card));
       border: 2px solid var(--accent-light);
-      box-shadow: 0 0 24px var(--accent-soft);
+      border-radius: var(--card-radius);
+      box-shadow: var(--selected-extra);
     }
 
     .theme-sub-box {
       background-color: var(--bg-sub);
       border: 1px solid var(--border-color);
+      border-radius: calc(var(--card-radius) * 0.75);
     }
 
     .theme-accent-text {
@@ -103,16 +131,18 @@
     .theme-btn-primary {
       background: linear-gradient(135deg, var(--grad-from), var(--grad-to));
       color: #ffffff;
+      border-radius: var(--btn-radius);
     }
 
     .theme-btn-soft {
       background-color: var(--accent-soft);
       border: 1px solid var(--border-color);
       color: var(--accent-light);
+      border-radius: var(--btn-radius);
     }
 
     .theme-top-glow {
-      background: radial-gradient(circle at 50% 0%, var(--glow-top), transparent 70%);
+      background: var(--glow-top);
     }
 
     .progress-bar-fill {
@@ -149,14 +179,14 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- 배경 테마 전환 버튼 -->
-        <button onclick="cycleTheme()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full theme-btn-soft text-[11px] font-bold active:scale-95 transition" title="배경 테마 변경">
-          <span>🎨</span>
+        <!-- 전역 동기화 배경 테마 전환 버튼 -->
+        <button onclick="cycleTheme()" class="flex items-center gap-1 px-2.5 py-1.5 theme-btn-soft text-[11px] font-bold active:scale-95 transition" title="모두의 화면 테마 변경">
+          <span>🌐🎨</span>
           <span id="themeNameBadge">퍼플</span>
         </button>
 
         <!-- 로그인 사용자 배지 -->
-        <button id="userBadgeBtn" onclick="handleLogoutClick()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full theme-btn-soft text-xs font-semibold transition">
+        <button id="userBadgeBtn" onclick="handleLogoutClick()" class="hidden items-center gap-1 px-2.5 py-1.5 theme-btn-soft text-xs font-semibold transition">
           <span id="headerUserName">사용자님</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -164,7 +194,7 @@
         </button>
 
         <!-- 관리자 버튼 -->
-        <button onclick="openAdminModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full theme-card text-xs font-semibold text-gray-200 hover:brightness-110 transition">
+        <button onclick="openAdminModal()" class="flex items-center gap-1 px-2.5 py-1.5 theme-card text-xs font-semibold text-gray-200 hover:brightness-110 transition">
           <svg class="w-3.5 h-3.5 theme-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
@@ -179,6 +209,9 @@
         <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span>서버 연결 확인중...</span>
+        </span>
+        <span id="themeStyleTag" class="text-[11px] font-semibold text-gray-400">
+          스테이지 글로우 스타일
         </span>
       </div>
 
@@ -205,7 +238,7 @@
       </div>
 
       <!-- 실시간 집계 요약 카드 -->
-      <div class="mt-3.5 rounded-2xl theme-card px-4 py-3 flex items-center justify-between">
+      <div class="mt-3.5 theme-card px-4 py-3 flex items-center justify-between">
         <div>
           <span class="text-[11px] text-gray-400 block">현재 누적 투표수</span>
           <div class="flex items-baseline gap-1 mt-0.5">
@@ -226,7 +259,7 @@
 
     <!-- 로그인 / 회원가입 화면 -->
     <section id="authSection" class="px-4 mt-2 animate-fade-in">
-      <div class="rounded-2xl theme-card p-5">
+      <div class="theme-card p-5">
         <div class="flex items-center gap-2 mb-1">
           <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-light);"></span>
           <h2 class="text-base font-bold text-white">관객 로그인 및 간편 등록</h2>
@@ -244,7 +277,7 @@
               maxlength="3"
               placeholder="예: 홍길동"
               autocomplete="off"
-              class="w-full px-4 py-3 rounded-xl theme-sub-box text-white text-sm placeholder-gray-600 focus:outline-none"
+              class="w-full px-4 py-3 theme-sub-box text-white text-sm placeholder-gray-600 focus:outline-none"
             />
           </div>
 
@@ -258,7 +291,7 @@
               maxlength="4"
               placeholder="숫자 4자리 입력"
               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
-              class="w-full px-4 py-3 rounded-xl theme-sub-box text-white text-sm tracking-widest placeholder-gray-600 placeholder:tracking-normal focus:outline-none"
+              class="w-full px-4 py-3 theme-sub-box text-white text-sm tracking-widest placeholder-gray-600 placeholder:tracking-normal focus:outline-none"
             />
           </div>
 
@@ -266,7 +299,7 @@
 
           <button
             type="submit"
-            class="w-full py-3.5 rounded-xl theme-btn-primary font-bold text-sm shadow-lg active:scale-[0.99] transition"
+            class="w-full py-3.5 theme-btn-primary font-bold text-sm shadow-lg active:scale-[0.99] transition"
           >
             입장하고 투표하기
           </button>
@@ -293,7 +326,7 @@
       </div>
 
       <!-- 결과 비공개 알림 배너 -->
-      <div id="hiddenNoticeBanner" class="hidden mb-3 rounded-xl theme-btn-soft px-3.5 py-2.5 flex items-center gap-2.5">
+      <div id="hiddenNoticeBanner" class="hidden mb-3 theme-btn-soft px-3.5 py-2.5 flex items-center gap-2.5">
         <span class="text-base">🙈</span>
         <p class="text-xs leading-snug">
           현재 관리자에 의해 <strong>실시간 득표 현황이 비공개</strong> 처리되었습니다. 투표는 정상 반영됩니다!
@@ -311,7 +344,7 @@
     <div class="text-xs truncate pr-2">
       <span id="bottomUserLabel" class="font-bold theme-accent-text">사용자님</span><span id="bottomStatusText" class="text-gray-300">, 무대를 선택하세요!</span>
     </div>
-    <span id="bottomVoteChip" class="shrink-0 px-3 py-1.5 rounded-lg theme-btn-soft text-xs font-bold">
+    <span id="bottomVoteChip" class="shrink-0 px-3 py-1.5 theme-btn-soft text-xs font-bold">
       투표 대기중
     </span>
   </div>
@@ -321,7 +354,7 @@
     <div class="w-full max-w-md theme-card rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto animate-fade-in">
       <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded theme-btn-soft text-[11px] font-bold">ADMIN</span>
+          <span class="px-2 py-0.5 theme-btn-soft text-[11px] font-bold">ADMIN</span>
           <h3 class="text-base font-bold text-white">관리자 대시보드</h3>
         </div>
         <button onclick="closeAdminModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10">
@@ -342,9 +375,9 @@
             maxlength="4"
             placeholder="••••"
             oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
-            class="flex-1 px-4 py-2.5 rounded-xl theme-sub-box text-white text-center tracking-widest focus:outline-none"
+            class="flex-1 px-4 py-2.5 theme-sub-box text-white text-center tracking-widest focus:outline-none"
           />
-          <button onclick="verifyAdminPin()" class="px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-bold transition">
+          <button onclick="verifyAdminPin()" class="px-5 py-2.5 theme-btn-primary text-xs font-bold transition">
             확인
           </button>
         </div>
@@ -355,7 +388,7 @@
       <div id="adminPanelView" class="hidden py-4 space-y-5">
         
         <!-- 1. 투표 마감 시간 및 제어 패널 -->
-        <div class="rounded-2xl theme-sub-box p-4 space-y-3">
+        <div class="theme-sub-box p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h4 class="text-sm font-bold text-white">투표 마감 타이머 설정</h4>
@@ -367,13 +400,13 @@
           </div>
 
           <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="setQuickDeadline(5)" class="py-1.5 rounded-lg theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
+            <button type="button" onclick="setQuickDeadline(5)" class="py-1.5 theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
               +5분 마감
             </button>
-            <button type="button" onclick="setQuickDeadline(15)" class="py-1.5 rounded-lg theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
+            <button type="button" onclick="setQuickDeadline(15)" class="py-1.5 theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
               +15분 마감
             </button>
-            <button type="button" onclick="setQuickDeadline(30)" class="py-1.5 rounded-lg theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
+            <button type="button" onclick="setQuickDeadline(30)" class="py-1.5 theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
               +30분 마감
             </button>
           </div>
@@ -382,9 +415,9 @@
             <input
               type="datetime-local"
               id="deadlineDatetimeInput"
-              class="flex-1 px-3 py-2 rounded-xl theme-card text-xs text-white focus:outline-none"
+              class="flex-1 px-3 py-2 theme-card text-xs text-white focus:outline-none"
             />
-            <button type="button" onclick="applyCustomDeadline()" class="px-3.5 py-2 rounded-xl theme-btn-primary text-xs font-bold shrink-0 transition">
+            <button type="button" onclick="applyCustomDeadline()" class="px-3.5 py-2 theme-btn-primary text-xs font-bold shrink-0 transition">
               마감 시작
             </button>
           </div>
@@ -418,7 +451,7 @@
         </div>
 
         <!-- 2. 결과 공개/가리기 토글 -->
-        <div class="rounded-2xl theme-sub-box p-4 flex items-center justify-between">
+        <div class="theme-sub-box p-4 flex items-center justify-between">
           <div>
             <h4 class="text-sm font-bold text-white">투표 결과 공개 설정</h4>
             <p id="adminVisDesc" class="text-xs text-gray-400 mt-0.5">현재 모든 관객에게 실시간 득표수가 보입니다.</p>
@@ -441,9 +474,9 @@
         <div class="pt-3 border-t border-white/10">
           <h4 class="text-xs font-bold theme-accent-text mb-2.5">후보 무대 추가</h4>
           <div class="space-y-2">
-            <input type="text" id="newTeamInput" placeholder="팀/아티스트명 (예: 5팀 · 루나)" class="w-full px-3.5 py-2.5 rounded-xl theme-sub-box text-xs text-white placeholder-gray-600 focus:outline-none" />
-            <input type="text" id="newSongInput" placeholder="곡명 (예: 밤편지 - 어쿠스틱 ver.)" class="w-full px-3.5 py-2.5 rounded-xl theme-sub-box text-xs text-white placeholder-gray-600 focus:outline-none" />
-            <button onclick="addNewStage()" class="w-full py-2.5 rounded-xl theme-btn-primary text-xs font-bold transition">
+            <input type="text" id="newTeamInput" placeholder="팀/아티스트명 (예: 5팀 · 루나)" class="w-full px-3.5 py-2.5 theme-sub-box text-xs text-white placeholder-gray-600 focus:outline-none" />
+            <input type="text" id="newSongInput" placeholder="곡명 (예: 밤편지 - 어쿠스틱 ver.)" class="w-full px-3.5 py-2.5 theme-sub-box text-xs text-white placeholder-gray-600 focus:outline-none" />
+            <button onclick="addNewStage()" class="w-full py-2.5 theme-btn-primary text-xs font-bold transition">
               + 후보 무대 등록
             </button>
           </div>
@@ -464,7 +497,7 @@
 
   <!-- 토스트 알림 -->
   <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200">
-    <div id="toastText" class="px-4 py-2 rounded-full theme-card text-xs font-semibold text-white shadow-xl"></div>
+    <div id="toastText" class="px-4 py-2 theme-card text-xs font-semibold text-white shadow-xl"></div>
   </div>
 
   <script type="module">
@@ -472,11 +505,10 @@
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import { getDatabase, ref, onValue, set, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // 전달받은 Firebase 프로젝트 설정
     const firebaseConfig = {
       apiKey: "AIzaSyCSU3bPpO7OXWJGrYAFkWlXlAOPsE3g3KI",
       authDomain: "best-of-best-fe5bc.firebaseapp.com",
-      databaseURL: "https://best-of-best-fe5bc-default-rtdb.firebaseio.com/",
+      databaseURL: "https://best-of-best-fe5bc-default-rtdb.firebaseio.com",
       projectId: "best-of-best-fe5bc",
       storageBucket: "best-of-best-fe5bc.firebasestorage.app",
       messagingSenderId: "869336774651",
@@ -492,17 +524,15 @@
     ].filter(Boolean);
 
     const ADMIN_PIN = "1234";
-    const STORAGE_KEY_STATE = "bob_concert_vote_state_rtdb_v2";
-    const STORAGE_KEY_USER = "bob_concert_current_user_rtdb_v2";
-    const STORAGE_KEY_THEME = "bob_concert_theme_rtdb_v2";
+    const STORAGE_KEY_STATE = "bob_concert_vote_state_rtdb_v3";
+    const STORAGE_KEY_USER = "bob_concert_current_user_rtdb_v3";
 
     const THEMES = [
-      { id: "purple", label: "퍼플", fullName: "딥 퍼플 콘서트" },
-      { id: "cyber", label: "사이버", fullName: "사이버 블루 & 핑크" },
-      { id: "gold", label: "골드", fullName: "골드 스테이지 갈라" },
-      { id: "emerald", label: "에메랄드", fullName: "에메랄드 나이트" }
+      { id: "purple", label: "퍼플", fullName: "퍼플 스테이지", styleDesc: "스테이지 글로우 스타일" },
+      { id: "cyber", label: "사이버", fullName: "사이버 네온", styleDesc: "각진 그리드 네온 스타일" },
+      { id: "gold", label: "골드", fullName: "골드 갈라", styleDesc: "이중 금빛 갈라 스타일" },
+      { id: "emerald", label: "에메랄드", fullName: "에메랄드 라운지", styleDesc: "도트 & 필 스타일" }
     ];
-    let currentThemeIdx = 0;
 
     const defaultStages = [
       { id: "stage_1", team: "1팀 · 이클립스", song: "질풍가도", desc: "풀밴드 록 편곡 & 드럼 솔로" },
@@ -512,6 +542,7 @@
     ];
 
     let appState = {
+      theme: "purple",
       stages: [...defaultStages],
       users: {},
       showResults: true,
@@ -527,34 +558,26 @@
     let db = null;
     let useFirebase = false;
 
-    function applyTheme(idx) {
-      currentThemeIdx = idx % THEMES.length;
-      const t = THEMES[currentThemeIdx];
-      if (t.id === "purple") {
+    function applyThemeById(themeId) {
+      const found = THEMES.find(t => t.id === themeId) || THEMES[0];
+      if (found.id === "purple") {
         document.documentElement.removeAttribute("data-theme");
       } else {
-        document.documentElement.setAttribute("data-theme", t.id);
+        document.documentElement.setAttribute("data-theme", found.id);
       }
-      document.getElementById("themeNameBadge").textContent = t.label;
-      localStorage.setItem(STORAGE_KEY_THEME, t.id);
+      document.getElementById("themeNameBadge").textContent = found.label;
+      document.getElementById("themeStyleTag").textContent = found.styleDesc;
     }
 
-    window.cycleTheme = function() {
-      applyTheme(currentThemeIdx + 1);
-      showToast(`테마 변경: ${THEMES[currentThemeIdx].fullName}`);
+    // 테마 변경 시 Firebase에 저장해 접속 중인 모든 사람 화면이 함께 변경됨
+    window.cycleTheme = async function() {
+      const idx = THEMES.findIndex(t => t.id === appState.theme);
+      const nextTheme = THEMES[(idx + 1) % THEMES.length];
+      appState.theme = nextTheme.id;
+      applyThemeById(nextTheme.id);
+      await syncPatch({ theme: nextTheme.id });
+      showToast(`전체 화면 테마 변경: ${nextTheme.fullName}`);
     };
-
-    function loadSavedTheme() {
-      const saved = localStorage.getItem(STORAGE_KEY_THEME);
-      if (saved) {
-        const foundIdx = THEMES.findIndex(t => t.id === saved);
-        if (foundIdx !== -1) {
-          applyTheme(foundIdx);
-          return;
-        }
-      }
-      applyTheme(0);
-    }
 
     function normalizeDeadline(dl) {
       if (!dl || typeof dl !== "object") {
@@ -585,6 +608,7 @@
           const parsed = JSON.parse(savedState);
           if (parsed && Array.isArray(parsed.stages) && parsed.stages.length > 0) {
             appState = {
+              theme: parsed.theme || "purple",
               stages: parsed.stages,
               users: parsed.users || {},
               showResults: typeof parsed.showResults === "boolean" ? parsed.showResults : true,
@@ -633,11 +657,13 @@
             const data = snap.val();
             if (data) {
               appState = {
+                theme: data.theme || "purple",
                 stages: Array.isArray(data.stages) && data.stages.length > 0 ? data.stages : [...defaultStages],
                 users: data.users || {},
                 showResults: typeof data.showResults === "boolean" ? data.showResults : true,
                 deadline: normalizeDeadline(data.deadline)
               };
+              applyThemeById(appState.theme);
               saveToLocal();
               renderAll();
             }
@@ -681,11 +707,13 @@
       if (e.key === STORAGE_KEY_STATE && e.newValue) {
         const parsed = JSON.parse(e.newValue);
         appState = {
+          theme: parsed.theme || "purple",
           stages: parsed.stages || [...defaultStages],
           users: parsed.users || {},
           showResults: typeof parsed.showResults === "boolean" ? parsed.showResults : true,
           deadline: normalizeDeadline(parsed.deadline)
         };
+        applyThemeById(appState.theme);
         renderAll();
       }
     });
@@ -885,11 +913,11 @@
         } else if (myStage) {
           bottomStatusText.textContent = `, 투표 완료!`;
           bottomVoteChip.textContent = `✓ ${myStage.team.split("·")[0].trim()} 선택됨`;
-          bottomVoteChip.className = "shrink-0 px-3 py-1.5 rounded-lg theme-btn-primary text-xs font-bold shadow-md";
+          bottomVoteChip.className = "shrink-0 px-3 py-1.5 theme-btn-primary text-xs font-bold shadow-md";
         } else {
           bottomStatusText.textContent = `, 무대를 선택하세요!`;
           bottomVoteChip.textContent = "투표 대기중";
-          bottomVoteChip.className = "shrink-0 px-3 py-1.5 rounded-lg theme-btn-soft text-xs font-bold";
+          bottomVoteChip.className = "shrink-0 px-3 py-1.5 theme-btn-soft text-xs font-bold";
         }
       } else {
         authSection.classList.remove("hidden");
@@ -920,15 +948,15 @@
           btnText = isSelected ? '확정 ✓' : '마감됨';
           btnClass = isSelected
             ? 'theme-btn-soft opacity-90'
-            : 'bg-gray-900/90 text-gray-500 border border-gray-800';
+            : 'bg-gray-900/90 text-gray-500 border border-gray-800 rounded-xl';
         }
 
         return `
-          <div onclick="castVote('${stage.id}')" class="${closed ? 'cursor-not-allowed opacity-90' : 'cursor-pointer active:scale-[0.98]'} rounded-2xl p-3.5 flex flex-col justify-between min-h-[178px] ${isSelected ? 'theme-card-selected' : 'theme-card hover:brightness-105'}">
+          <div onclick="castVote('${stage.id}')" class="${closed ? 'cursor-not-allowed opacity-90' : 'cursor-pointer active:scale-[0.98]'} p-3.5 flex flex-col justify-between min-h-[178px] ${isSelected ? 'theme-card-selected' : 'theme-card hover:brightness-105'}">
             <div>
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="text-[11px] font-bold theme-accent-text truncate">${escapeHtml(stage.team)}</span>
-                ${isSelected ? '<span class="shrink-0 px-1.5 py-0.5 rounded theme-btn-primary text-[9px] font-extrabold">MY</span>' : ''}
+                ${isSelected ? '<span class="shrink-0 px-1.5 py-0.5 theme-btn-primary text-[9px] font-extrabold">MY</span>' : ''}
               </div>
               <h3 class="text-[15px] font-extrabold text-white leading-snug line-clamp-2">${escapeHtml(stage.song)}</h3>
               ${stage.desc ? `<p class="text-[11px] text-gray-400 mt-1 line-clamp-2 leading-tight">${escapeHtml(stage.desc)}</p>` : ''}
@@ -949,7 +977,7 @@
                 </div>
               `}
 
-              <button type="button" ${closed ? 'disabled' : ''} class="w-full py-2 rounded-xl text-xs font-bold transition ${btnClass}">
+              <button type="button" ${closed ? 'disabled' : ''} class="w-full py-2 text-xs font-bold transition ${btnClass}">
                 ${btnText}
               </button>
             </div>
@@ -983,7 +1011,7 @@
         const c = counts[stage.id] || 0;
         const pct = total > 0 ? Math.round((c / total) * 100) : 0;
         return `
-          <div class="rounded-xl theme-sub-box p-3 flex items-center justify-between gap-2">
+          <div class="theme-sub-box p-3 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <span class="text-xs font-extrabold theme-accent-text">#${idx + 1}</span>
@@ -1239,8 +1267,8 @@
         .replace(/"/g, "&quot;");
     }
 
-    loadSavedTheme();
     loadFromLocal();
+    applyThemeById(appState.theme);
     renderAll();
     initRealtimeSync();
   </script>
