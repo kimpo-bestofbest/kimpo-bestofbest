@@ -320,7 +320,7 @@
       <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <div class="flex items-center gap-2">
           <span class="px-2 py-0.5 theme-btn-soft text-[11px] font-bold">ADMIN</span>
-          <h3 class="text-base font-bold text-white">관리자 대시보드</h3>
+          <h3 id="adminModalTitle" class="text-base font-bold text-white">관리자 대시보드</h3>
         </div>
         <button onclick="closeAdminModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -329,6 +329,7 @@
         </button>
       </div>
 
+      <!-- 1차 관리자 PIN 인증 -->
       <div id="adminLoginView" class="py-5">
         <p class="text-xs text-gray-400 mb-3">관리자 비밀번호 4자리를 입력하세요. (초기값: <code class="theme-accent-text">1234</code>)</p>
         <div class="flex gap-2">
@@ -339,6 +340,7 @@
             maxlength="4"
             placeholder="••••"
             oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+            onkeydown="if(event.key==='Enter') verifyAdminPin()"
             class="flex-1 px-4 py-2.5 theme-sub-box text-white text-center tracking-widest focus:outline-none"
           />
           <button onclick="verifyAdminPin()" class="px-5 py-2.5 theme-btn-primary text-xs font-bold transition">
@@ -348,6 +350,7 @@
         <p id="adminPinError" class="hidden mt-2 text-xs text-rose-400">비밀번호가 일치하지 않습니다.</p>
       </div>
 
+      <!-- 관리자 기본 대시보드 -->
       <div id="adminPanelView" class="hidden py-4 space-y-5">
         <div class="theme-sub-box p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -396,14 +399,6 @@
           <div id="adminResultsList" class="space-y-2"></div>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-bold theme-accent-text uppercase tracking-wider">인증 계정 투표 로그</h4>
-            <span id="adminUserCountBadge" class="text-xs text-gray-400">0명</span>
-          </div>
-          <div id="adminVoterLogList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
-        </div>
-
         <div class="pt-3 border-t border-white/10">
           <h4 class="text-xs font-bold theme-accent-text mb-2.5">후보 무대 추가</h4>
           <div class="space-y-2">
@@ -413,9 +408,63 @@
           </div>
         </div>
 
-        <div class="pt-2 flex justify-between items-center">
-          <button onclick="resetAllVotes()" class="text-xs text-rose-400 hover:text-rose-300 underline">
-            전체 투표수 초기화
+        <!-- 하단 버튼 바: 전체 투표수 초기화 / 로그 보기(2차 비번) / 닫기 -->
+        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <button onclick="resetAllVotes()" class="text-xs text-rose-400 hover:text-rose-300 underline">
+              전체 투표수 초기화
+            </button>
+            <button onclick="openVoterLogSection()" class="px-3 py-1.5 rounded-xl theme-btn-soft text-xs font-bold hover:brightness-110 transition flex items-center gap-1">
+              <span>🔒</span>
+              <span>투표 로그 보기</span>
+            </button>
+          </div>
+          <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold text-gray-200 hover:bg-white/15">
+            닫기
+          </button>
+        </div>
+      </div>
+
+      <!-- 2차 비밀번호 인증 뷰 (인증 계정 투표 로그 전용) -->
+      <div id="adminLogPinView" class="hidden py-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold theme-accent-text">2차 보안 인증 (투표 로그 열람)</span>
+          <button onclick="backToAdminPanel()" class="text-xs text-gray-400 hover:text-white">← 대시보드로</button>
+        </div>
+        <p class="text-xs text-gray-400">인증 계정별 투표 내역을 확인하려면 2차 비밀번호 4자리를 입력하세요.</p>
+        <div class="flex gap-2">
+          <input
+            type="password"
+            id="adminLogPinInput"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="••••"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+            onkeydown="if(event.key==='Enter') verifyLogSecondPin()"
+            class="flex-1 px-4 py-2.5 theme-sub-box text-white text-center tracking-widest focus:outline-none"
+          />
+          <button onclick="verifyLogSecondPin()" class="px-5 py-2.5 theme-btn-primary text-xs font-bold transition">
+            열람
+          </button>
+        </div>
+        <p id="adminLogPinError" class="hidden text-xs text-rose-400">2차 비밀번호가 일치하지 않습니다.</p>
+      </div>
+
+      <!-- 인증 계정 투표 로그 전용 창 -->
+      <div id="adminLogView" class="hidden py-4 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="text-sm font-bold text-white">인증 계정 투표 로그</h4>
+            <p class="text-[11px] text-gray-400 mt-0.5">Google 인증 계정별 투표 현황 및 개별 취소</p>
+          </div>
+          <span id="adminUserCountBadge" class="px-2.5 py-1 rounded-lg theme-btn-soft text-xs font-bold">0명</span>
+        </div>
+
+        <div id="adminVoterLogList" class="space-y-1.5 max-h-72 overflow-y-auto pr-0.5"></div>
+
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+          <button onclick="backToAdminPanel()" class="px-3.5 py-2 rounded-xl theme-btn-soft text-xs font-bold hover:brightness-110 transition">
+            ← 관리자 대시보드로 돌아가기
           </button>
           <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold text-gray-200 hover:bg-white/15">
             닫기
@@ -454,6 +503,7 @@
     ].filter(Boolean);
 
     const ADMIN_PIN = "1234";
+    const LOG_SECOND_PIN = "0503";
     const STORAGE_KEY_STATE = "bob_concert_vote_state_google_v1";
 
     const THEMES = [
@@ -473,7 +523,7 @@
     let appState = {
       theme: "purple",
       stages: [...defaultStages],
-      users: {}, // key: Google uid -> { name, email, votedStageId }
+      users: {},
       showResults: true,
       deadline: {
         status: "none",
@@ -482,8 +532,9 @@
       }
     };
 
-    let currentUser = null; // { uid, name, email }
+    let currentUser = null;
     let isAdminUnlocked = false;
+    let isLogUnlocked = false;
     let auth = null;
     let googleProvider = null;
     let db = null;
@@ -1004,6 +1055,7 @@
       }).join("");
 
       renderAdminPanel(counts, total);
+      renderVoterLogPanel();
     }
 
     function renderAdminPanel(counts, total) {
@@ -1049,28 +1101,86 @@
           </div>
         `;
       }).join("");
+    }
+
+    function renderVoterLogPanel() {
+      if (!isAdminUnlocked || !isLogUnlocked) return;
 
       const entries = Object.entries(appState.users || {});
       document.getElementById("adminUserCountBadge").textContent = `${entries.length}명`;
       const logList = document.getElementById("adminVoterLogList");
       if (entries.length === 0) {
-        logList.innerHTML = `<p class="text-[11px] text-gray-500 py-2">아직 Google 로그인한 참여자가 없습니다.</p>`;
+        logList.innerHTML = `<p class="text-[11px] text-gray-500 py-4 text-center">아직 Google 로그인한 참여자가 없습니다.</p>`;
       } else {
         logList.innerHTML = entries.map(([uid, uData]) => {
           const st = appState.stages.find(s => s.id === uData?.votedStageId);
           return `
-            <div class="theme-sub-box px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+            <div class="theme-sub-box px-3 py-2.5 flex items-center justify-between gap-2 text-[11px]">
               <div class="min-w-0 flex-1">
-                <span class="font-bold text-white">${escapeHtml(uData?.name || uid.slice(-6))}</span>
-                ${uData?.email ? `<span class="text-gray-500 ml-1 truncate">${escapeHtml(uData.email)}</span>` : ""}
-                <span class="block text-gray-400 truncate">${st ? `${escapeHtml(st.team)} · ${escapeHtml(st.song)}` : "미투표"}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-white truncate">${escapeHtml(uData?.name || uid.slice(-6))}</span>
+                  ${uData?.email ? `<span class="text-gray-500 truncate">${escapeHtml(uData.email)}</span>` : ""}
+                </div>
+                <span class="block text-gray-400 truncate mt-0.5">${st ? `✓ ${escapeHtml(st.team)} · ${escapeHtml(st.song)}` : "미투표"}</span>
               </div>
-              ${st ? `<button onclick="clearSingleUserVote('${escapeHtml(uid)}')" class="px-2 py-1 rounded bg-rose-950/70 text-rose-300 border border-rose-700/40 shrink-0">표 취소</button>` : ""}
+              ${st ? `<button onclick="clearSingleUserVote('${escapeHtml(uid)}')" class="px-2.5 py-1 rounded-lg bg-rose-950/70 text-rose-300 border border-rose-700/40 font-semibold shrink-0 hover:bg-rose-900/60 transition">표 취소</button>` : ""}
             </div>
           `;
         }).join("");
       }
     }
+
+    function setAdminView(viewName) {
+      document.getElementById("adminLoginView").classList.add("hidden");
+      document.getElementById("adminPanelView").classList.add("hidden");
+      document.getElementById("adminLogPinView").classList.add("hidden");
+      document.getElementById("adminLogView").classList.add("hidden");
+
+      const titleEl = document.getElementById("adminModalTitle");
+      if (viewName === "login") {
+        titleEl.textContent = "관리자 대시보드";
+        document.getElementById("adminLoginView").classList.remove("hidden");
+      } else if (viewName === "panel") {
+        titleEl.textContent = "관리자 대시보드";
+        document.getElementById("adminPanelView").classList.remove("hidden");
+      } else if (viewName === "logPin") {
+        titleEl.textContent = "투표 로그 2차 인증";
+        document.getElementById("adminLogPinView").classList.remove("hidden");
+      } else if (viewName === "log") {
+        titleEl.textContent = "인증 계정 투표 로그";
+        document.getElementById("adminLogView").classList.remove("hidden");
+      }
+    }
+
+    window.openVoterLogSection = function() {
+      if (!isAdminUnlocked) return;
+      if (isLogUnlocked) {
+        setAdminView("log");
+        renderVoterLogPanel();
+      } else {
+        document.getElementById("adminLogPinInput").value = "";
+        document.getElementById("adminLogPinError").classList.add("hidden");
+        setAdminView("logPin");
+        setTimeout(() => document.getElementById("adminLogPinInput").focus(), 50);
+      }
+    };
+
+    window.verifyLogSecondPin = function() {
+      const pin = document.getElementById("adminLogPinInput").value.trim();
+      if (pin === LOG_SECOND_PIN) {
+        isLogUnlocked = true;
+        setAdminView("log");
+        renderVoterLogPanel();
+        showToast("2차 인증 완료! 투표 로그가 열렸습니다.");
+      } else {
+        document.getElementById("adminLogPinError").classList.remove("hidden");
+      }
+    };
+
+    window.backToAdminPanel = function() {
+      setAdminView("panel");
+      renderAll();
+    };
 
     window.clearSingleUserVote = async function(targetUid) {
       if (!appState.users[targetUid]) return;
@@ -1181,21 +1291,20 @@
     window.openAdminModal = function() {
       document.getElementById("adminModal").classList.remove("hidden");
       if (isAdminUnlocked) {
-        document.getElementById("adminLoginView").classList.add("hidden");
-        document.getElementById("adminPanelView").classList.remove("hidden");
+        setAdminView("panel");
         if (appState.deadline.status === "active" && appState.deadline.targetTimestamp) {
           document.getElementById("deadlineDatetimeInput").value = formatDatetimeLocalValue(appState.deadline.targetTimestamp);
         }
         renderAll();
       } else {
-        document.getElementById("adminLoginView").classList.remove("hidden");
-        document.getElementById("adminPanelView").classList.add("hidden");
+        setAdminView("login");
         document.getElementById("adminPinInput").value = "";
         document.getElementById("adminPinError").classList.add("hidden");
       }
     };
 
     window.closeAdminModal = function() {
+      isLogUnlocked = false;
       document.getElementById("adminModal").classList.add("hidden");
     };
 
@@ -1204,8 +1313,7 @@
       if (pin === ADMIN_PIN) {
         isAdminUnlocked = true;
         updateThemeButtonLockUI();
-        document.getElementById("adminLoginView").classList.add("hidden");
-        document.getElementById("adminPanelView").classList.remove("hidden");
+        setAdminView("panel");
         if (appState.deadline.status === "active" && appState.deadline.targetTimestamp) {
           document.getElementById("deadlineDatetimeInput").value = formatDatetimeLocalValue(appState.deadline.targetTimestamp);
         }
