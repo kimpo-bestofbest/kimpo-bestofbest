@@ -469,31 +469,32 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import { getDatabase, ref, onValue, set, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     // 전달받은 Firebase 프로젝트 설정
     const firebaseConfig = {
-      apiKey: "AIzaSyCErpBG2b3StHeKb94CpYdxIcnC4q9Y4tc",
-      authDomain: "bestofbest-109ac.firebaseapp.com",
-      databaseURL: "https://bestofbest-109ac-default-rtdb.firebaseio.com",
-      projectId: "bestofbest-109ac",
-      storageBucket: "bestofbest-109ac.firebasestorage.app",
-      messagingSenderId: "650486715113",
-      appId: "1:650486715113:web:08d187dbd365332501d678",
-      measurementId: "G-3Z68GFXBEM"
+      apiKey: "AIzaSyCSU3bPpO7OXWJGrYAFkWlXlAOPsE3g3KI",
+      authDomain: "best-of-best-fe5bc.firebaseapp.com",
+      databaseURL: "https://best-of-best-fe5bc-default-rtdb.firebaseio.com",
+      projectId: "best-of-best-fe5bc",
+      storageBucket: "best-of-best-fe5bc.firebasestorage.app",
+      messagingSenderId: "869336774651",
+      appId: "1:869336774651:web:e1fce1b4d9913d005ebd5e",
+      measurementId: "G-9WQ0ML4485"
     };
 
     const CANDIDATE_DB_URLS = [
       firebaseConfig.databaseURL,
-      "https://bestofbest-109ac-default-rtdb.asia-southeast1.firebasedatabase.app",
-      "https://bestofbest-109ac-default-rtdb.europe-west1.firebasedatabase.app",
-      "https://bestofbest-109ac.firebaseio.com"
+      "https://best-of-best-fe5bc-default-rtdb.asia-southeast1.firebasedatabase.app",
+      "https://best-of-best-fe5bc-default-rtdb.europe-west1.firebasedatabase.app",
+      "https://best-of-best-fe5bc.firebaseio.com"
     ].filter(Boolean);
 
     const ADMIN_PIN = "1234";
-    const STORAGE_KEY_STATE = "bob_concert_vote_state_rtdb_v1";
-    const STORAGE_KEY_USER = "bob_concert_current_user_rtdb_v1";
-    const STORAGE_KEY_THEME = "bob_concert_theme_rtdb_v1";
+    const STORAGE_KEY_STATE = "bob_concert_vote_state_rtdb_v2";
+    const STORAGE_KEY_USER = "bob_concert_current_user_rtdb_v2";
+    const STORAGE_KEY_THEME = "bob_concert_theme_rtdb_v2";
 
     const THEMES = [
       { id: "purple", label: "퍼플", fullName: "딥 퍼플 콘서트" },
@@ -608,9 +609,11 @@
       }
     }
 
-    // Firebase Realtime Database 연결 시도 (후보 URL 순차 확인)
     async function initRealtimeSync() {
       const app = initializeApp(firebaseConfig);
+      try {
+        getAnalytics(app);
+      } catch (_) {}
 
       for (const dbUrl of CANDIDATE_DB_URLS) {
         try {
@@ -649,7 +652,6 @@
       setSyncBadge(false, "로컬 모드 (Firebase DB 생성/규칙 확인)");
     }
 
-    // 특정 경로만 업데이트해 동시 접속 시 데이터 충돌 방지
     async function syncPatch(patchObj) {
       saveToLocal();
       renderAll();
@@ -1003,7 +1005,6 @@
       }).join("");
     }
 
-    // 3글자 이름 + 4자리 숫자 비밀번호 로그인/가입
     window.handleAuthSubmit = async function(e) {
       e.preventDefault();
       const nameInput = document.getElementById("loginName").value.trim();
