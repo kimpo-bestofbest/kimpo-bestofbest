@@ -6,98 +6,169 @@
   <title>Best of Best 콘서트에서 다시 보고 싶은 무대</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            bgBase: '#09070f',
-            bgCard: '#141022',
-            bgCardHover: '#1c1630',
-            accent: '#9333ea',
-            accentLight: '#c084fc',
-            accentGlow: 'rgba(147, 51, 234, 0.35)',
-          }
-        }
-      }
-    }
-  </script>
   <style>
+    :root {
+      --bg-base: #09070f;
+      --bg-card: #141022;
+      --bg-sub: #0b0814;
+      --border-color: rgba(168, 85, 247, 0.28);
+      --accent: #9333ea;
+      --accent-light: #c084fc;
+      --accent-soft: rgba(147, 51, 234, 0.22);
+      --glow-top: rgba(126, 34, 206, 0.35);
+      --grad-from: #9333ea;
+      --grad-to: #d946ef;
+    }
+
+    /* 테마 2: 사이버 핑크 & 블루 */
+    [data-theme="cyber"] {
+      --bg-base: #060913;
+      --bg-card: #0e1526;
+      --bg-sub: #070b17;
+      --border-color: rgba(56, 189, 248, 0.3);
+      --accent: #0284c7;
+      --accent-light: #38bdf8;
+      --accent-soft: rgba(2, 132, 199, 0.22);
+      --glow-top: rgba(14, 165, 233, 0.32);
+      --grad-from: #0284c7;
+      --grad-to: #ec4899;
+    }
+
+    /* 테마 3: 골드 스테이지 (시상식 갈라) */
+    [data-theme="gold"] {
+      --bg-base: #0b0906;
+      --bg-card: #18140e;
+      --bg-sub: #0e0b08;
+      --border-color: rgba(245, 158, 11, 0.32);
+      --accent: #d97706;
+      --accent-light: #fbbf24;
+      --accent-soft: rgba(217, 119, 6, 0.22);
+      --glow-top: rgba(217, 119, 6, 0.28);
+      --grad-from: #d97706;
+      --grad-to: #fde047;
+    }
+
+    /* 테마 4: 에메랄드 나이트 */
+    [data-theme="emerald"] {
+      --bg-base: #060d0b;
+      --bg-card: #0e1c18;
+      --bg-sub: #07110e;
+      --border-color: rgba(16, 185, 129, 0.3);
+      --accent: #059669;
+      --accent-light: #34d399;
+      --accent-soft: rgba(5, 150, 105, 0.22);
+      --glow-top: rgba(16, 185, 129, 0.3);
+      --grad-from: #059669;
+      --grad-to: #2dd4bf;
+    }
+
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
+
     body {
-      background-color: #09070f;
-      color: #f3f0ff;
-      font-family: 'Pretendard', sans-serif;
+      background-color: var(--bg-base);
+      color: #f4f4f8;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.3s ease;
     }
-    .neon-border {
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: background-color 0.3s ease, border-color 0.25s ease, transform 0.15s ease;
     }
-    .neon-card-selected {
-      border: 1.5px solid #a855f7;
-      background: linear-gradient(145deg, rgba(88, 28, 135, 0.28), rgba(20, 16, 34, 0.95));
-      box-shadow: 0 0 25px rgba(147, 51, 234, 0.25);
+
+    .theme-card-selected {
+      background: linear-gradient(155deg, var(--accent-soft), var(--bg-card));
+      border: 2px solid var(--accent-light);
+      box-shadow: 0 0 24px var(--accent-soft);
     }
+
+    .theme-sub-box {
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border-color);
+    }
+
+    .theme-accent-text {
+      color: var(--accent-light);
+    }
+
+    .theme-gradient-text {
+      background: linear-gradient(90deg, var(--accent-light), #ffffff, var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .theme-btn-primary {
+      background: linear-gradient(135deg, var(--grad-from), var(--grad-to));
+      color: #ffffff;
+    }
+
+    .theme-btn-soft {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-color);
+      color: var(--accent-light);
+    }
+
+    .theme-top-glow {
+      background: radial-gradient(circle at 50% 0%, var(--glow-top), transparent 70%);
+    }
+
     .progress-bar-fill {
-      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
     }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.28s ease-out forwards;
+      animation: fadeIn 0.25s ease-out forwards;
     }
+
     input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.85) sepia(1) saturate(3) hue-rotate(230deg);
+      filter: invert(0.85);
       cursor: pointer;
-    }
-    ::-webkit-scrollbar {
-      width: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #09070f;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #3b2d5e;
-      border-radius: 4px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start selection:bg-purple-600 selection:text-white">
+<body class="min-h-screen flex flex-col items-center justify-start">
 
-  <!-- 앱 전체 컨테이너 (모바일 최적화 폭) -->
   <div class="w-full max-w-md min-h-screen flex flex-col relative pb-28">
-    
-    <!-- 상단 배경 그라데이션 효과 -->
-    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-72 bg-gradient-to-b from-purple-900/30 via-purple-950/10 to-transparent blur-2xl -z-10"></div>
+    <!-- 상단 배경 조명 글로우 -->
+    <div class="pointer-events-none absolute top-0 left-0 w-full h-80 theme-top-glow -z-10"></div>
 
-    <!-- 상단 헤더 (왼쪽: 김포대학교 ㅣ 퍼포먼스 연출,무대 / 오른쪽: 사용자·관리자 버튼) -->
-    <header class="w-full px-4 pt-4 pb-3 flex items-center justify-between gap-2 sticky top-0 z-30 bg-[#09070f]/85 backdrop-blur-md border-b border-purple-900/25">
+    <!-- 상단 헤더 -->
+    <header class="w-full px-4 pt-3.5 pb-3 flex items-center justify-between gap-2 sticky top-0 z-30 backdrop-blur-md border-b border-white/10" style="background-color: color-mix(in srgb, var(--bg-base) 85%, transparent);">
       <div class="min-w-0 flex-1">
-        <span class="block text-[12px] sm:text-[13px] font-bold text-purple-200 tracking-tight truncate">
+        <span class="block text-[12px] sm:text-[13px] font-bold theme-accent-text tracking-tight truncate">
           김포대학교 ㅣ 퍼포먼스 연출,무대
         </span>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="userBadgeBtn" onclick="handleLogoutClick()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/40 text-xs font-semibold text-purple-200 hover:bg-purple-900/60 transition">
+        <!-- 배경 테마 전환 버튼 -->
+        <button onclick="cycleTheme()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full theme-btn-soft text-[11px] font-bold active:scale-95 transition" title="배경 테마 변경">
+          <span>🎨</span>
+          <span id="themeNameBadge">퍼플</span>
+        </button>
+
+        <!-- 로그인 사용자 배지 -->
+        <button id="userBadgeBtn" onclick="handleLogoutClick()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full theme-btn-soft text-xs font-semibold transition">
           <span id="headerUserName">사용자님</span>
-          <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
         </button>
 
-        <button onclick="openAdminModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1a142d] border border-purple-600/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
-          <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <!-- 관리자 버튼 -->
+        <button onclick="openAdminModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full theme-card text-xs font-semibold text-gray-200 hover:brightness-110 transition">
+          <svg class="w-3.5 h-3.5 theme-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           <span>관리자</span>
@@ -106,58 +177,58 @@
     </header>
 
     <!-- 히어로 타이틀 영역 -->
-    <section class="px-5 pt-6 pb-4">
-      <h1 class="text-[26px] font-extrabold leading-tight tracking-tight text-white">
+    <section class="px-4 pt-5 pb-3">
+      <h1 class="text-[25px] font-extrabold leading-tight tracking-tight text-white">
         Best of Best 콘서트에서<br />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-300 to-purple-400">다시 보고 싶은 무대</span>
+        <span class="theme-gradient-text">다시 보고 싶은 무대</span>
       </h1>
-      <p class="mt-2.5 text-xs text-gray-400 leading-relaxed">
-        가장 전율이 넘쳤던 최고의 무대에 투표해주세요!<br />
-        1인 1표 실시간으로 집계됩니다. (마감 전 투표 변경 가능)
+      <p class="mt-2 text-xs text-gray-400 leading-relaxed">
+        가장 전율이 넘쳤던 최고의 무대에 투표해주세요! (1인 1표 실시간 집계)
       </p>
 
-      <!-- 실시간 집계 및 마감 상태 요약 카드 -->
-      <div class="mt-5 rounded-2xl bg-[#130f21] neon-border px-4 py-3.5">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[11px] text-gray-400 block">현재 누적 투표수</span>
-            <div class="flex items-baseline gap-1 mt-0.5">
-              <span id="totalVotesCount" class="text-xl font-extrabold text-white">0</span>
-              <span id="totalVotesUnit" class="text-xs font-semibold text-purple-400">표</span>
-            </div>
+      <!-- 대형 투표 마감 카운트다운 카드 (활성화/일시정지/마감 시 크게 강조 표시) -->
+      <div id="deadlineHeroCard" class="hidden mt-4 rounded-2xl p-4 border-2 transition-all">
+        <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center gap-2">
+            <span id="deadlineDot" class="w-2.5 h-2.5 rounded-full animate-ping"></span>
+            <span id="deadlineLabel" class="text-xs sm:text-sm font-extrabold uppercase tracking-wide">투표 마감까지 남은 시간</span>
           </div>
-          <div class="h-8 w-[1px] bg-purple-900/40"></div>
-          <div class="text-right">
-            <span class="text-[11px] text-gray-400 block">결과 공개 상태</span>
-            <div id="visibilityStatusBadge" class="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>실시간 공개중</span>
-            </div>
+          <span id="deadlineSubBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md">LIVE</span>
+        </div>
+        <div id="deadlineCountdownText" class="text-center text-3xl sm:text-4xl font-black font-mono tracking-widest py-1.5">
+          00:00:00
+        </div>
+      </div>
+
+      <!-- 실시간 집계 요약 카드 -->
+      <div class="mt-3.5 rounded-2xl theme-card px-4 py-3 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] text-gray-400 block">현재 누적 투표수</span>
+          <div class="flex items-baseline gap-1 mt-0.5">
+            <span id="totalVotesCount" class="text-xl font-extrabold text-white">0</span>
+            <span id="totalVotesUnit" class="text-xs font-semibold theme-accent-text">표</span>
           </div>
         </div>
-
-        <!-- 투표 마감 타이머 바 (마감 기능이 활성화/일시정지/마감됨일 때 표시) -->
-        <div id="deadlineStatusBar" class="hidden mt-3 pt-2.5 border-t border-purple-900/35 flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span id="deadlineDot" class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
-            <span id="deadlineLabel" class="text-xs font-semibold text-purple-200">투표 마감까지 남은 시간</span>
+        <div class="h-8 w-[1px] bg-white/10"></div>
+        <div class="text-right">
+          <span class="text-[11px] text-gray-400 block">결과 공개 상태</span>
+          <div id="visibilityStatusBadge" class="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>실시간 공개중</span>
           </div>
-          <span id="deadlineCountdownText" class="text-xs font-extrabold font-mono tracking-wider text-purple-300 bg-purple-950/90 border border-purple-700/40 px-2.5 py-1 rounded-lg">
-            00:00:00
-          </span>
         </div>
       </div>
     </section>
 
-    <!-- 로그인 / 회원가입 화면 (미로그인 시 표시) -->
-    <section id="authSection" class="px-5 mt-2 animate-fade-in">
-      <div class="rounded-2xl bg-[#141022] neon-border p-5">
+    <!-- 로그인 / 회원가입 화면 -->
+    <section id="authSection" class="px-4 mt-2 animate-fade-in">
+      <div class="rounded-2xl theme-card p-5">
         <div class="flex items-center gap-2 mb-1">
-          <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-light);"></span>
           <h2 class="text-base font-bold text-white">관객 로그인 및 간편 등록</h2>
         </div>
         <p class="text-xs text-gray-400 mb-4">
-          공백 없는 <strong class="text-purple-300">이름 3글자</strong>와 <strong class="text-purple-300">숫자 4자리 비밀번호</strong>로만 참여할 수 있습니다. (첫 입력 시 자동 가입)
+          공백 없는 <strong class="theme-accent-text">이름 3글자</strong>와 <strong class="theme-accent-text">숫자 4자리 비밀번호</strong>로만 참여할 수 있습니다. (첫 입력 시 자동 가입)
         </p>
 
         <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5" novalidate>
@@ -169,7 +240,7 @@
               maxlength="3"
               placeholder="예: 홍길동"
               autocomplete="off"
-              class="w-full px-4 py-3 rounded-xl bg-[#0b0814] border border-purple-900/50 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-purple-500 transition"
+              class="w-full px-4 py-3 rounded-xl theme-sub-box text-white text-sm placeholder-gray-600 focus:outline-none"
             />
           </div>
 
@@ -183,7 +254,7 @@
               maxlength="4"
               placeholder="숫자 4자리 입력"
               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
-              class="w-full px-4 py-3 rounded-xl bg-[#0b0814] border border-purple-900/50 text-white text-sm tracking-widest placeholder-gray-600 placeholder:tracking-normal focus:outline-none focus:border-purple-500 transition"
+              class="w-full px-4 py-3 rounded-xl theme-sub-box text-white text-sm tracking-widest placeholder-gray-600 placeholder:tracking-normal focus:outline-none"
             />
           </div>
 
@@ -191,7 +262,7 @@
 
           <button
             type="submit"
-            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-sm shadow-lg shadow-purple-900/40 active:scale-[0.99] transition"
+            class="w-full py-3.5 rounded-xl theme-btn-primary font-bold text-sm shadow-lg active:scale-[0.99] transition"
           >
             입장하고 투표하기
           </button>
@@ -199,54 +270,54 @@
       </div>
     </section>
 
-    <!-- 투표 리스트 섹션 (로그인 완료 시 표시) -->
-    <section id="voteSection" class="hidden px-5 mt-1 animate-fade-in">
+    <!-- 투표 리스트 섹션 (2x2 직사각형 그리드) -->
+    <section id="voteSection" class="hidden px-4 mt-1 animate-fade-in">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-1.5">
-          <span class="text-purple-400 text-sm">🎵</span>
+          <span class="theme-accent-text text-sm">🎵</span>
           <h2 class="text-sm font-bold text-white">후보 무대 라인업</h2>
         </div>
         <span id="stageCountLabel" class="text-xs text-gray-400 font-medium">총 4팀</span>
       </div>
 
       <!-- 투표 마감 안내 배너 -->
-      <div id="closedNoticeBanner" class="hidden mb-3.5 rounded-xl bg-rose-950/60 border border-rose-700/50 px-3.5 py-2.5 flex items-center gap-2.5">
-        <span class="text-base">🔒</span>
-        <p class="text-xs text-rose-200 leading-snug">
-          <strong>투표가 마감되었습니다.</strong> 더 이상 신규 투표나 무대 변경을 할 수 없습니다.
+      <div id="closedNoticeBanner" class="hidden mb-3 rounded-xl bg-rose-950/70 border border-rose-500/60 px-3.5 py-2.5 flex items-center gap-2.5">
+        <span class="text-lg">🔒</span>
+        <p class="text-xs text-rose-100 font-semibold leading-snug">
+          투표가 마감되었습니다. 더 이상 투표하거나 변경할 수 없습니다.
         </p>
       </div>
 
-      <!-- 결과 비공개 알림 배너 (관리자가 가림 설정했을 때 표시) -->
-      <div id="hiddenNoticeBanner" class="hidden mb-3.5 rounded-xl bg-purple-950/50 border border-purple-700/40 px-3.5 py-2.5 flex items-center gap-2.5">
+      <!-- 결과 비공개 알림 배너 -->
+      <div id="hiddenNoticeBanner" class="hidden mb-3 rounded-xl theme-btn-soft px-3.5 py-2.5 flex items-center gap-2.5">
         <span class="text-base">🙈</span>
-        <p class="text-xs text-purple-200 leading-snug">
+        <p class="text-xs leading-snug">
           현재 관리자에 의해 <strong>실시간 득표 현황이 비공개</strong> 처리되었습니다. 투표는 정상 반영됩니다!
         </p>
       </div>
 
-      <!-- 후보 무대 카드 목록 -->
-      <div id="stageListContainer" class="space-y-3"></div>
+      <!-- 2x2 직사각형 후보 무대 그리드 -->
+      <div id="stageListContainer" class="grid grid-cols-2 gap-3"></div>
     </section>
 
   </div>
 
-  <!-- 하단 고정 상태 바 (로그인 시 표시) -->
-  <div id="bottomStatusBar" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#110d1e]/95 backdrop-blur-md border-t border-purple-900/40 px-5 py-3.5 z-30 flex items-center justify-between">
-    <div class="text-xs">
-      <span id="bottomUserLabel" class="font-bold text-purple-300">사용자님</span><span id="bottomStatusText" class="text-gray-300">, 다시 보고 싶은 무대를 선택하세요!</span>
+  <!-- 하단 고정 상태 바 -->
+  <div id="bottomStatusBar" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md backdrop-blur-md border-t border-white/10 px-4 py-3 z-30 flex items-center justify-between" style="background-color: color-mix(in srgb, var(--bg-base) 92%, transparent);">
+    <div class="text-xs truncate pr-2">
+      <span id="bottomUserLabel" class="font-bold theme-accent-text">사용자님</span><span id="bottomStatusText" class="text-gray-300">, 무대를 선택하세요!</span>
     </div>
-    <span id="bottomVoteChip" class="px-3 py-1.5 rounded-lg bg-purple-950 border border-purple-700/50 text-xs font-bold text-purple-300">
+    <span id="bottomVoteChip" class="shrink-0 px-3 py-1.5 rounded-lg theme-btn-soft text-xs font-bold">
       투표 대기중
     </span>
   </div>
 
   <!-- 관리자 모달 -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-md bg-[#141022] border-t sm:border border-purple-700/40 rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto animate-fade-in">
-      <div class="flex items-center justify-between pb-3 border-b border-purple-900/40">
+    <div class="w-full max-w-md theme-card rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto animate-fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-purple-600/30 text-purple-300 text-[11px] font-bold">ADMIN</span>
+          <span class="px-2 py-0.5 rounded theme-btn-soft text-[11px] font-bold">ADMIN</span>
           <h3 class="text-base font-bold text-white">관리자 대시보드</h3>
         </div>
         <button onclick="closeAdminModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10">
@@ -256,9 +327,9 @@
         </button>
       </div>
 
-      <!-- 관리자 PIN 인증 영역 -->
+      <!-- 관리자 PIN 인증 -->
       <div id="adminLoginView" class="py-5">
-        <p class="text-xs text-gray-400 mb-3">관리자 비밀번호 4자리를 입력하세요. (초기값: <code class="text-purple-300">1234</code>)</p>
+        <p class="text-xs text-gray-400 mb-3">관리자 비밀번호 4자리를 입력하세요. (초기값: <code class="theme-accent-text">1234</code>)</p>
         <div class="flex gap-2">
           <input
             type="password"
@@ -267,20 +338,20 @@
             maxlength="4"
             placeholder="••••"
             oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
-            class="flex-1 px-4 py-2.5 rounded-xl bg-[#0b0814] border border-purple-900/60 text-white text-center tracking-widest focus:outline-none focus:border-purple-500"
+            class="flex-1 px-4 py-2.5 rounded-xl theme-sub-box text-white text-center tracking-widest focus:outline-none"
           />
-          <button onclick="verifyAdminPin()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+          <button onclick="verifyAdminPin()" class="px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-bold transition">
             확인
           </button>
         </div>
         <p id="adminPinError" class="hidden mt-2 text-xs text-rose-400">비밀번호가 일치하지 않습니다.</p>
       </div>
 
-      <!-- 관리자 컨트롤 패널 영역 -->
+      <!-- 관리자 컨트롤 패널 -->
       <div id="adminPanelView" class="hidden py-4 space-y-5">
         
         <!-- 1. 투표 마감 시간 및 제어 패널 -->
-        <div class="rounded-2xl bg-[#0d0a18] border border-purple-900/40 p-4 space-y-3">
+        <div class="rounded-2xl theme-sub-box p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h4 class="text-sm font-bold text-white">투표 마감 타이머 설정</h4>
@@ -291,32 +362,29 @@
             </span>
           </div>
 
-          <!-- 빠른 시간 추가 버튼 -->
           <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="setQuickDeadline(10)" class="py-1.5 rounded-lg bg-[#18122b] border border-purple-800/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
-              +10분 마감
+            <button type="button" onclick="setQuickDeadline(5)" class="py-1.5 rounded-lg theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
+              +5분 마감
             </button>
-            <button type="button" onclick="setQuickDeadline(30)" class="py-1.5 rounded-lg bg-[#18122b] border border-purple-800/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
+            <button type="button" onclick="setQuickDeadline(15)" class="py-1.5 rounded-lg theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
+              +15분 마감
+            </button>
+            <button type="button" onclick="setQuickDeadline(30)" class="py-1.5 rounded-lg theme-btn-soft text-xs font-semibold hover:brightness-110 transition">
               +30분 마감
-            </button>
-            <button type="button" onclick="setQuickDeadline(60)" class="py-1.5 rounded-lg bg-[#18122b] border border-purple-800/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
-              +1시간 마감
             </button>
           </div>
 
-          <!-- 직접 날짜/시간 지정 -->
           <div class="flex gap-2">
             <input
               type="datetime-local"
               id="deadlineDatetimeInput"
-              class="flex-1 px-3 py-2 rounded-xl bg-[#0b0814] border border-purple-900/50 text-xs text-white focus:outline-none focus:border-purple-500"
+              class="flex-1 px-3 py-2 rounded-xl theme-card text-xs text-white focus:outline-none"
             />
-            <button type="button" onclick="applyCustomDeadline()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">
+            <button type="button" onclick="applyCustomDeadline()" class="px-3.5 py-2 rounded-xl theme-btn-primary text-xs font-bold shrink-0 transition">
               마감 시작
             </button>
           </div>
 
-          <!-- 마감 제어 버튼 (멈춤 / 다시 시작 / 무효) -->
           <div class="grid grid-cols-3 gap-2 pt-1">
             <button
               id="pauseDeadlineBtn"
@@ -346,7 +414,7 @@
         </div>
 
         <!-- 2. 결과 공개/가리기 토글 -->
-        <div class="rounded-2xl bg-[#0d0a18] border border-purple-900/40 p-4 flex items-center justify-between">
+        <div class="rounded-2xl theme-sub-box p-4 flex items-center justify-between">
           <div>
             <h4 class="text-sm font-bold text-white">투표 결과 공개 설정</h4>
             <p id="adminVisDesc" class="text-xs text-gray-400 mt-0.5">현재 모든 관객에게 실시간 득표수가 보입니다.</p>
@@ -356,22 +424,22 @@
           </button>
         </div>
 
-        <!-- 3. 관리자 전용 실시간 상세 집계 -->
+        <!-- 3. 실시간 상세 득표 현황 -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-bold text-purple-300 uppercase tracking-wider">실시간 상세 득표 현황</h4>
+            <h4 class="text-xs font-bold theme-accent-text uppercase tracking-wider">실시간 상세 득표 현황</h4>
             <span id="adminTotalVotesBadge" class="text-xs text-gray-400">총 0표</span>
           </div>
           <div id="adminResultsList" class="space-y-2"></div>
         </div>
 
         <!-- 4. 새 후보 무대 추가 -->
-        <div class="pt-3 border-t border-purple-900/40">
-          <h4 class="text-xs font-bold text-purple-300 mb-2.5">후보 무대 추가</h4>
+        <div class="pt-3 border-t border-white/10">
+          <h4 class="text-xs font-bold theme-accent-text mb-2.5">후보 무대 추가</h4>
           <div class="space-y-2">
-            <input type="text" id="newTeamInput" placeholder="팀/아티스트명 (예: 5팀 - 밴드 루나)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0814] border border-purple-900/50 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-purple-500" />
-            <input type="text" id="newSongInput" placeholder="곡명 및 무대 설명 (예: 밤편지 - 어쿠스틱 편곡)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0814] border border-purple-900/50 text-xs text-white placeholder-gray-600 focus:outline-none focus:border-purple-500" />
-            <button onclick="addNewStage()" class="w-full py-2.5 rounded-xl bg-purple-600/80 hover:bg-purple-600 text-white text-xs font-bold transition">
+            <input type="text" id="newTeamInput" placeholder="팀/아티스트명 (예: 5팀 · 루나)" class="w-full px-3.5 py-2.5 rounded-xl theme-sub-box text-xs text-white placeholder-gray-600 focus:outline-none" />
+            <input type="text" id="newSongInput" placeholder="곡명 (예: 밤편지 - 어쿠스틱 ver.)" class="w-full px-3.5 py-2.5 rounded-xl theme-sub-box text-xs text-white placeholder-gray-600 focus:outline-none" />
+            <button onclick="addNewStage()" class="w-full py-2.5 rounded-xl theme-btn-primary text-xs font-bold transition">
               + 후보 무대 등록
             </button>
           </div>
@@ -392,14 +460,13 @@
 
   <!-- 토스트 알림 -->
   <div id="toast" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200">
-    <div id="toastText" class="px-4 py-2 rounded-full bg-purple-950/95 border border-purple-500/50 text-xs font-semibold text-white shadow-xl"></div>
+    <div id="toastText" class="px-4 py-2 rounded-full theme-card text-xs font-semibold text-white shadow-xl"></div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // [선택] 본인의 Firebase Realtime Database 설정이 있다면 아래 값을 교체하세요.
     const firebaseConfig = {
       apiKey: "",
       authDomain: "",
@@ -411,20 +478,25 @@
     };
 
     const ADMIN_PIN = "1234";
-    const STORAGE_KEY_STATE = "bob_concert_vote_state_v3";
-    const STORAGE_KEY_USER = "bob_concert_current_user_v3";
+    const STORAGE_KEY_STATE = "bob_concert_vote_state_v4";
+    const STORAGE_KEY_USER = "bob_concert_current_user_v4";
+    const STORAGE_KEY_THEME = "bob_concert_theme_v4";
+
+    const THEMES = [
+      { id: "purple", label: "퍼플", fullName: "딥 퍼플 콘서트" },
+      { id: "cyber", label: "사이버", fullName: "사이버 블루 & 핑크" },
+      { id: "gold", label: "골드", fullName: "골드 스테이지 갈라" },
+      { id: "emerald", label: "에메랄드", fullName: "에메랄드 나이트" }
+    ];
+    let currentThemeIdx = 0;
 
     const defaultStages = [
-      { id: "stage_1", team: "1팀 · 이클립스 (Eclipse)", song: "질풍가도 - 풀밴드 록 편곡", desc: "폭발적인 드럼 솔로와 강렬한 기타 리프 무대" },
-      { id: "stage_2", team: "2팀 · 벨벳 노트 (Velvet Note)", song: "좋은 날 - 재즈 퓨전 ver.", desc: "화려한 브라스 세션과 3단 고음 라이브" },
-      { id: "stage_3", team: "3팀 · 미드나잇 크루", song: "Beat It - 네오소울 그루브 편곡", desc: "리드미컬한 하프타임 그루브와 베이스 라인" },
-      { id: "stage_4", team: "4팀 · 오로라 프로젝트", song: "한 페이지가 될 수 있게", desc: "관객 떼창을 이끈 청량한 피날레 무대" }
+      { id: "stage_1", team: "1팀 · 이클립스", song: "질풍가도", desc: "풀밴드 록 편곡 & 드럼 솔로" },
+      { id: "stage_2", team: "2팀 · 벨벳 노트", song: "좋은 날", desc: "재즈 퓨전 & 브라스 라이브" },
+      { id: "stage_3", team: "3팀 · 미드나잇", song: "Beat It", desc: "네오소울 그루브 편곡 무대" },
+      { id: "stage_4", team: "4팀 · 오로라", song: "한 페이지가 될 수 있게", desc: "관객 떼창 청량 피날레" }
     ];
 
-    // deadline 상태 구조:
-    // status: 'none' (무효/미설정) | 'active' (카운트다운 진행중) | 'paused' (일시정지) | 'closed' (마감 완료)
-    // targetTimestamp: number | null (진행중일 때 목표 UNIX ms)
-    // remainingMs: number | null (일시정지일 때 남은 ms)
     let appState = {
       stages: [...defaultStages],
       users: {},
@@ -440,6 +512,36 @@
     let isAdminUnlocked = false;
     let db = null;
     let useFirebase = false;
+
+    // 테마 적용 및 순환 전환
+    function applyTheme(idx) {
+      currentThemeIdx = idx % THEMES.length;
+      const t = THEMES[currentThemeIdx];
+      if (t.id === "purple") {
+        document.documentElement.removeAttribute("data-theme");
+      } else {
+        document.documentElement.setAttribute("data-theme", t.id);
+      }
+      document.getElementById("themeNameBadge").textContent = t.label;
+      localStorage.setItem(STORAGE_KEY_THEME, t.id);
+    }
+
+    window.cycleTheme = function() {
+      applyTheme(currentThemeIdx + 1);
+      showToast(`테마 변경: ${THEMES[currentThemeIdx].fullName}`);
+    };
+
+    function loadSavedTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_THEME);
+      if (saved) {
+        const foundIdx = THEMES.findIndex(t => t.id === saved);
+        if (foundIdx !== -1) {
+          applyTheme(foundIdx);
+          return;
+        }
+      }
+      applyTheme(0);
+    }
 
     function normalizeDeadline(dl) {
       if (!dl || typeof dl !== "object") {
@@ -510,7 +612,6 @@
         });
         useFirebase = true;
       } catch (err) {
-        console.warn("Firebase 미연결 - 로컬 모드로 동작합니다.", err);
         useFirebase = false;
       }
     }
@@ -540,7 +641,6 @@
       }
     });
 
-    // 마감 여부 판별 헬퍼
     function isVotingClosed() {
       const dl = appState.deadline;
       if (dl.status === "closed") return true;
@@ -550,7 +650,6 @@
       return false;
     }
 
-    // 남은 시간 포맷팅 (HH:MM:SS)
     function formatRemainingTime(ms) {
       if (ms <= 0) return "00:00:00";
       const totalSec = Math.ceil(ms / 1000);
@@ -560,7 +659,6 @@
       return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
     }
 
-    // 1초마다 마감 카운트다운 갱신
     setInterval(() => {
       const dl = appState.deadline;
       if (dl.status === "active" && dl.targetTimestamp) {
@@ -581,38 +679,47 @@
 
     function updateDeadlineUI() {
       const dl = appState.deadline;
-      const bar = document.getElementById("deadlineStatusBar");
+      const heroCard = document.getElementById("deadlineHeroCard");
       const dot = document.getElementById("deadlineDot");
       const label = document.getElementById("deadlineLabel");
+      const subBadge = document.getElementById("deadlineSubBadge");
       const countdownEl = document.getElementById("deadlineCountdownText");
 
       if (dl.status === "none") {
-        bar.classList.add("hidden");
+        heroCard.classList.add("hidden");
       } else if (dl.status === "active") {
         const left = Math.max(0, (dl.targetTimestamp || 0) - Date.now());
-        bar.classList.remove("hidden");
-        dot.className = "w-2 h-2 rounded-full bg-purple-400 animate-pulse";
-        label.className = "text-xs font-semibold text-purple-200";
-        label.textContent = "투표 마감까지 남은 시간";
-        countdownEl.className = "text-xs font-extrabold font-mono tracking-wider text-purple-300 bg-purple-950/90 border border-purple-700/40 px-2.5 py-1 rounded-lg";
+        heroCard.classList.remove("hidden");
+        heroCard.className = "mt-4 rounded-2xl p-4 border-2 border-purple-400/70 bg-gradient-to-r from-purple-950/90 via-fuchsia-950/70 to-purple-950/90 shadow-lg shadow-purple-950/50 transition-all";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping";
+        label.className = "text-xs sm:text-sm font-extrabold text-white tracking-wide";
+        label.textContent = "⏳ 투표 마감까지 남은 시간";
+        subBadge.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+        subBadge.textContent = "진행중";
+        countdownEl.className = "text-center text-3xl sm:text-4xl font-black font-mono tracking-widest py-1.5 text-white drop-shadow";
         countdownEl.textContent = formatRemainingTime(left);
       } else if (dl.status === "paused") {
-        bar.classList.remove("hidden");
-        dot.className = "w-2 h-2 rounded-full bg-amber-400";
-        label.className = "text-xs font-semibold text-amber-300";
-        label.textContent = "마감 타이머 일시정지됨";
-        countdownEl.className = "text-xs font-extrabold font-mono tracking-wider text-amber-300 bg-amber-950/60 border border-amber-600/40 px-2.5 py-1 rounded-lg";
+        heroCard.classList.remove("hidden");
+        heroCard.className = "mt-4 rounded-2xl p-4 border-2 border-amber-400/70 bg-amber-950/60 shadow-lg transition-all";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+        label.className = "text-xs sm:text-sm font-extrabold text-amber-200 tracking-wide";
+        label.textContent = "⏸ 마감 타이머 일시정지됨";
+        subBadge.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40";
+        subBadge.textContent = "일시정지";
+        countdownEl.className = "text-center text-3xl sm:text-4xl font-black font-mono tracking-widest py-1.5 text-amber-300";
         countdownEl.textContent = formatRemainingTime(dl.remainingMs || 0);
       } else if (dl.status === "closed") {
-        bar.classList.remove("hidden");
-        dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        label.className = "text-xs font-bold text-rose-400";
-        label.textContent = "투표가 마감되었습니다";
-        countdownEl.className = "text-xs font-extrabold tracking-wider text-rose-300 bg-rose-950/70 border border-rose-700/50 px-2.5 py-1 rounded-lg";
-        countdownEl.textContent = "마감 완료";
+        heroCard.classList.remove("hidden");
+        heroCard.className = "mt-4 rounded-2xl p-4 border-2 border-rose-500/80 bg-gradient-to-r from-rose-950/90 to-red-950/80 shadow-lg transition-all";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+        label.className = "text-xs sm:text-sm font-extrabold text-rose-200 tracking-wide";
+        label.textContent = "🔒 투표 마감 안내";
+        subBadge.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-rose-500/30 text-rose-200 border border-rose-400/50";
+        subBadge.textContent = "종료";
+        countdownEl.className = "text-center text-2xl sm:text-3xl font-black tracking-wider py-2 text-rose-200";
+        countdownEl.textContent = "투표가 마감되었습니다";
       }
 
-      // 관리자 모달 내 마감 컨트롤 상태 동기화
       if (isAdminUnlocked) {
         const desc = document.getElementById("adminDeadlineStatusDesc");
         const badge = document.getElementById("adminDeadlineStateBadge");
@@ -631,7 +738,7 @@
           const left = Math.max(0, (dl.targetTimestamp || 0) - Date.now());
           desc.textContent = `마감 카운트다운 진행중 (${formatRemainingTime(left)} 남음)`;
           badge.textContent = "진행중";
-          badge.className = "px-2.5 py-1 rounded-lg bg-purple-600/30 text-purple-300 text-[11px] font-bold";
+          badge.className = "px-2.5 py-1 rounded-lg bg-emerald-600/30 text-emerald-300 text-[11px] font-bold";
           pauseBtn.disabled = false;
           resumeBtn.disabled = true;
           voidBtn.disabled = false;
@@ -668,7 +775,6 @@
     }
 
     function renderAll() {
-      // 만료 시간 도달 체크
       if (appState.deadline.status === "active" && appState.deadline.targetTimestamp && Date.now() >= appState.deadline.targetTimestamp) {
         appState.deadline = {
           status: "closed",
@@ -681,7 +787,6 @@
       const closed = isVotingClosed();
       const { counts, total } = getVoteCounts();
 
-      // 상단 누적 투표수 & 공개 상태
       const totalCountEl = document.getElementById("totalVotesCount");
       const totalUnitEl = document.getElementById("totalVotesUnit");
       if (appState.showResults) {
@@ -703,7 +808,6 @@
 
       updateDeadlineUI();
 
-      // 로그인 여부에 따른 뷰 전환
       const authSection = document.getElementById("authSection");
       const voteSection = document.getElementById("voteSection");
       const userBadgeBtn = document.getElementById("userBadgeBtn");
@@ -725,17 +829,17 @@
         const bottomVoteChip = document.getElementById("bottomVoteChip");
 
         if (closed) {
-          bottomStatusText.textContent = myStage ? `, 최종 투표가 확정되었습니다.` : `, 투표가 마감되었습니다.`;
+          bottomStatusText.textContent = myStage ? `, 최종 투표 확정됨` : `, 투표가 마감되었습니다.`;
           bottomVoteChip.textContent = myStage ? `🔒 ${myStage.team.split("·")[0].trim()} 확정` : "투표 마감";
-          bottomVoteChip.className = "px-3 py-1.5 rounded-lg bg-rose-950/90 border border-rose-700/50 text-xs font-bold text-rose-300";
+          bottomVoteChip.className = "shrink-0 px-3 py-1.5 rounded-lg bg-rose-950/90 border border-rose-700/50 text-xs font-bold text-rose-300";
         } else if (myStage) {
-          bottomStatusText.textContent = `, 투표가 반영되었습니다!`;
+          bottomStatusText.textContent = `, 투표 완료!`;
           bottomVoteChip.textContent = `✓ ${myStage.team.split("·")[0].trim()} 선택됨`;
-          bottomVoteChip.className = "px-3 py-1.5 rounded-lg bg-purple-600 text-xs font-bold text-white shadow-md shadow-purple-900/50";
+          bottomVoteChip.className = "shrink-0 px-3 py-1.5 rounded-lg theme-btn-primary text-xs font-bold shadow-md";
         } else {
-          bottomStatusText.textContent = `, 다시 보고 싶은 무대를 선택하세요!`;
+          bottomStatusText.textContent = `, 무대를 선택하세요!`;
           bottomVoteChip.textContent = "투표 대기중";
-          bottomVoteChip.className = "px-3 py-1.5 rounded-lg bg-purple-950 border border-purple-700/50 text-xs font-bold text-purple-300";
+          bottomVoteChip.className = "shrink-0 px-3 py-1.5 rounded-lg theme-btn-soft text-xs font-bold";
         }
       } else {
         authSection.classList.remove("hidden");
@@ -745,22 +849,10 @@
         bottomStatusBar.classList.add("hidden");
       }
 
-      // 마감 안내 배너 & 비공개 배너 제어
-      const closedNoticeBanner = document.getElementById("closedNoticeBanner");
-      if (closed) {
-        closedNoticeBanner.classList.remove("hidden");
-      } else {
-        closedNoticeBanner.classList.add("hidden");
-      }
+      document.getElementById("closedNoticeBanner").classList.toggle("hidden", !closed);
+      document.getElementById("hiddenNoticeBanner").classList.toggle("hidden", appState.showResults);
 
-      const hiddenNoticeBanner = document.getElementById("hiddenNoticeBanner");
-      if (appState.showResults) {
-        hiddenNoticeBanner.classList.add("hidden");
-      } else {
-        hiddenNoticeBanner.classList.remove("hidden");
-      }
-
-      // 후보 무대 카드 목록 렌더링
+      // 2x2 직사각형 후보 무대 그리드 렌더링
       document.getElementById("stageCountLabel").textContent = `총 ${appState.stages.length}팀`;
       const container = document.getElementById("stageListContainer");
       const myVotedId = currentUser ? appState.users[currentUser.name]?.votedStageId : null;
@@ -772,49 +864,46 @@
 
         let btnText = isSelected ? '선택됨 ✓' : '투표하기';
         let btnClass = isSelected
-          ? 'bg-purple-600 text-white shadow-lg shadow-purple-700/40'
-          : 'bg-[#221b38] text-purple-200 border border-purple-700/40 hover:bg-purple-800/40';
+          ? 'theme-btn-primary shadow-md'
+          : 'theme-btn-soft hover:brightness-110';
 
         if (closed) {
-          btnText = isSelected ? '투표 확정 ✓' : '마감됨';
+          btnText = isSelected ? '확정 ✓' : '마감됨';
           btnClass = isSelected
-            ? 'bg-purple-800/80 text-purple-100 border border-purple-500/40'
-            : 'bg-gray-900 text-gray-500 border border-gray-800';
+            ? 'theme-btn-soft opacity-90'
+            : 'bg-gray-900/90 text-gray-500 border border-gray-800';
         }
 
         return `
-          <div onclick="castVote('${stage.id}')" class="${closed ? 'cursor-not-allowed opacity-90' : 'cursor-pointer'} rounded-2xl p-4 transition-all duration-200 ${isSelected ? 'neon-card-selected' : 'bg-[#141022] neon-border hover:bg-[#1a152c]'}">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold text-purple-400 truncate">${escapeHtml(stage.team)}</span>
-                  ${isSelected ? '<span class="shrink-0 px-2 py-0.5 rounded-full bg-purple-600 text-[10px] font-bold text-white">내 투표</span>' : ''}
-                </div>
-                <h3 class="text-base font-extrabold text-white mt-1 leading-snug">${escapeHtml(stage.song)}</h3>
-                ${stage.desc ? `<p class="text-xs text-gray-400 mt-1 line-clamp-1">${escapeHtml(stage.desc)}</p>` : ''}
+          <div onclick="castVote('${stage.id}')" class="${closed ? 'cursor-not-allowed opacity-90' : 'cursor-pointer active:scale-[0.98]'} rounded-2xl p-3.5 flex flex-col justify-between min-h-[178px] ${isSelected ? 'theme-card-selected' : 'theme-card hover:brightness-105'}">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-bold theme-accent-text truncate">${escapeHtml(stage.team)}</span>
+                ${isSelected ? '<span class="shrink-0 px-1.5 py-0.5 rounded theme-btn-primary text-[9px] font-extrabold">MY</span>' : ''}
               </div>
+              <h3 class="text-[15px] font-extrabold text-white leading-snug line-clamp-2">${escapeHtml(stage.song)}</h3>
+              ${stage.desc ? `<p class="text-[11px] text-gray-400 mt-1 line-clamp-2 leading-tight">${escapeHtml(stage.desc)}</p>` : ''}
+            </div>
 
-              <button type="button" ${closed ? 'disabled' : ''} class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition ${btnClass}">
+            <div class="mt-3 pt-2.5 border-t border-white/10">
+              ${appState.showResults ? `
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="text-gray-300 font-semibold">${voteCount}표</span>
+                  <span class="font-extrabold ${isSelected ? 'theme-accent-text' : 'text-gray-300'}">${percent}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-black/50 overflow-hidden mb-2.5">
+                  <div class="progress-bar-fill h-full rounded-full" style="width: ${percent}%"></div>
+                </div>
+              ` : `
+                <div class="text-[10px] text-gray-500 text-center mb-2">
+                  득표수 비공개
+                </div>
+              `}
+
+              <button type="button" ${closed ? 'disabled' : ''} class="w-full py-2 rounded-xl text-xs font-bold transition ${btnClass}">
                 ${btnText}
               </button>
             </div>
-
-            ${appState.showResults ? `
-              <div class="mt-3.5 pt-3 border-t border-purple-900/30">
-                <div class="flex items-center justify-between text-xs mb-1.5">
-                  <span class="text-gray-400 font-medium">${voteCount}표</span>
-                  <span class="font-bold ${isSelected ? 'text-purple-300' : 'text-gray-300'}">${percent}%</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-[#0b0814] overflow-hidden">
-                  <div class="progress-bar-fill h-full rounded-full ${isSelected ? 'bg-gradient-to-r from-purple-500 to-fuchsia-400' : 'bg-purple-700/80'}" style="width: ${percent}%"></div>
-                </div>
-              </div>
-            ` : `
-              <div class="mt-3 pt-2.5 border-t border-purple-900/20 flex items-center justify-between text-[11px] text-gray-500">
-                <span>득표수 집계 비공개</span>
-                <span>${closed ? '투표 마감' : (isSelected ? '투표 완료' : '터치하여 투표')}</span>
-              </div>
-            `}
           </div>
         `;
       }).join("");
@@ -845,17 +934,17 @@
         const c = counts[stage.id] || 0;
         const pct = total > 0 ? Math.round((c / total) * 100) : 0;
         return `
-          <div class="rounded-xl bg-[#0b0814] border border-purple-900/40 p-3 flex items-center justify-between gap-2">
+          <div class="rounded-xl theme-sub-box p-3 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <span class="text-xs font-extrabold text-purple-400">#${idx + 1}</span>
+                <span class="text-xs font-extrabold theme-accent-text">#${idx + 1}</span>
                 <span class="text-xs font-bold text-white truncate">${escapeHtml(stage.team)}</span>
               </div>
               <p class="text-[11px] text-gray-400 truncate mt-0.5">${escapeHtml(stage.song)}</p>
             </div>
             <div class="flex items-center gap-3 shrink-0">
               <div class="text-right">
-                <span class="text-xs font-extrabold text-purple-300">${c}표</span>
+                <span class="text-xs font-extrabold theme-accent-text">${c}표</span>
                 <span class="block text-[10px] text-gray-500">${pct}%</span>
               </div>
               <button onclick="deleteStage('${stage.id}')" class="p-1.5 rounded-lg text-gray-500 hover:text-rose-400 hover:bg-rose-950/30" title="후보 삭제">
@@ -867,7 +956,6 @@
       }).join("");
     }
 
-    // 3글자 이름 + 4자리 숫자 비밀번호 엄격 검증 로그인/가입
     window.handleAuthSubmit = async function(e) {
       e.preventDefault();
       const nameInput = document.getElementById("loginName").value.trim();
@@ -945,7 +1033,6 @@
       showToast("소중한 한 표가 실시간으로 반영되었습니다!");
     };
 
-    // 관리자 마감 제어 함수들
     function formatDatetimeLocalValue(timestamp) {
       const d = new Date(timestamp);
       const pad = (n) => String(n).padStart(2, "0");
@@ -1019,10 +1106,9 @@
       };
       document.getElementById("deadlineDatetimeInput").value = "";
       await persistState();
-      showToast("투표 마감이 무효(해제) 처리되어 다시 투표할 수 있습니다.");
+      showToast("투표 마감이 무효(해제) 처리되었습니다.");
     };
 
-    // 관리자 모달 제어
     window.openAdminModal = function() {
       document.getElementById("adminModal").classList.remove("hidden");
       if (isAdminUnlocked) {
@@ -1121,6 +1207,7 @@
         .replace(/"/g, "&quot;");
     }
 
+    loadSavedTheme();
     loadFromLocal();
     renderAll();
     initRealtimeSync();
