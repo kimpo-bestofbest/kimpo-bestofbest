@@ -56,6 +56,10 @@
     .animate-fade-in {
       animation: fadeIn 0.28s ease-out forwards;
     }
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(1) saturate(3) hue-rotate(230deg);
+      cursor: pointer;
+    }
     ::-webkit-scrollbar {
       width: 4px;
     }
@@ -76,24 +80,32 @@
     <!-- 상단 배경 그라데이션 효과 -->
     <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full h-72 bg-gradient-to-b from-purple-900/30 via-purple-950/10 to-transparent blur-2xl -z-10"></div>
 
-    <!-- 상단 헤더 (1번 텍스트 제거 완료, 우측 버튼만 깔끔하게 배치) -->
-    <header class="w-full px-5 pt-4 pb-3 flex items-center justify-end gap-2 sticky top-0 z-30 bg-[#09070f]/80 backdrop-blur-md border-b border-purple-900/20">
-      <button id="userBadgeBtn" onclick="handleLogoutClick()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/40 text-xs font-semibold text-purple-200 hover:bg-purple-900/60 transition">
-        <span id="headerUserName">사용자님</span>
-        <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-        </svg>
-      </button>
+    <!-- 상단 헤더 (왼쪽: 김포대학교 ㅣ 퍼포먼스 연출,무대 / 오른쪽: 사용자·관리자 버튼) -->
+    <header class="w-full px-4 pt-4 pb-3 flex items-center justify-between gap-2 sticky top-0 z-30 bg-[#09070f]/85 backdrop-blur-md border-b border-purple-900/25">
+      <div class="min-w-0 flex-1">
+        <span class="block text-[12px] sm:text-[13px] font-bold text-purple-200 tracking-tight truncate">
+          김포대학교 ㅣ 퍼포먼스 연출,무대
+        </span>
+      </div>
 
-      <button onclick="openAdminModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1a142d] border border-purple-600/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
-        <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-        <span>관리자</span>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="userBadgeBtn" onclick="handleLogoutClick()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/40 text-xs font-semibold text-purple-200 hover:bg-purple-900/60 transition">
+          <span id="headerUserName">사용자님</span>
+          <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+        </button>
+
+        <button onclick="openAdminModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1a142d] border border-purple-600/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
+          <svg class="w-3.5 h-3.5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>관리자</span>
+        </button>
+      </div>
     </header>
 
-    <!-- 히어로 타이틀 영역 (2번 배지 텍스트 제거 완료) -->
+    <!-- 히어로 타이틀 영역 -->
     <section class="px-5 pt-6 pb-4">
       <h1 class="text-[26px] font-extrabold leading-tight tracking-tight text-white">
         Best of Best 콘서트에서<br />
@@ -101,25 +113,38 @@
       </h1>
       <p class="mt-2.5 text-xs text-gray-400 leading-relaxed">
         가장 전율이 넘쳤던 최고의 무대에 투표해주세요!<br />
-        1인 1표 실시간으로 집계됩니다. (투표 변경 가능)
+        1인 1표 실시간으로 집계됩니다. (마감 전 투표 변경 가능)
       </p>
 
-      <!-- 실시간 집계 상태 요약 카드 -->
-      <div class="mt-5 rounded-2xl bg-[#130f21] neon-border px-4 py-3.5 flex items-center justify-between">
-        <div>
-          <span class="text-[11px] text-gray-400 block">현재 누적 투표수</span>
-          <div class="flex items-baseline gap-1 mt-0.5">
-            <span id="totalVotesCount" class="text-xl font-extrabold text-white">0</span>
-            <span class="text-xs font-semibold text-purple-400">표</span>
+      <!-- 실시간 집계 및 마감 상태 요약 카드 -->
+      <div class="mt-5 rounded-2xl bg-[#130f21] neon-border px-4 py-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] text-gray-400 block">현재 누적 투표수</span>
+            <div class="flex items-baseline gap-1 mt-0.5">
+              <span id="totalVotesCount" class="text-xl font-extrabold text-white">0</span>
+              <span id="totalVotesUnit" class="text-xs font-semibold text-purple-400">표</span>
+            </div>
+          </div>
+          <div class="h-8 w-[1px] bg-purple-900/40"></div>
+          <div class="text-right">
+            <span class="text-[11px] text-gray-400 block">결과 공개 상태</span>
+            <div id="visibilityStatusBadge" class="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>실시간 공개중</span>
+            </div>
           </div>
         </div>
-        <div class="h-8 w-[1px] bg-purple-900/40"></div>
-        <div class="text-right">
-          <span class="text-[11px] text-gray-400 block">결과 공개 상태</span>
-          <div id="visibilityStatusBadge" class="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>실시간 공개중</span>
+
+        <!-- 투표 마감 타이머 바 (마감 기능이 활성화/일시정지/마감됨일 때 표시) -->
+        <div id="deadlineStatusBar" class="hidden mt-3 pt-2.5 border-t border-purple-900/35 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span id="deadlineDot" class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+            <span id="deadlineLabel" class="text-xs font-semibold text-purple-200">투표 마감까지 남은 시간</span>
           </div>
+          <span id="deadlineCountdownText" class="text-xs font-extrabold font-mono tracking-wider text-purple-300 bg-purple-950/90 border border-purple-700/40 px-2.5 py-1 rounded-lg">
+            00:00:00
+          </span>
         </div>
       </div>
     </section>
@@ -184,6 +209,14 @@
         <span id="stageCountLabel" class="text-xs text-gray-400 font-medium">총 4팀</span>
       </div>
 
+      <!-- 투표 마감 안내 배너 -->
+      <div id="closedNoticeBanner" class="hidden mb-3.5 rounded-xl bg-rose-950/60 border border-rose-700/50 px-3.5 py-2.5 flex items-center gap-2.5">
+        <span class="text-base">🔒</span>
+        <p class="text-xs text-rose-200 leading-snug">
+          <strong>투표가 마감되었습니다.</strong> 더 이상 신규 투표나 무대 변경을 할 수 없습니다.
+        </p>
+      </div>
+
       <!-- 결과 비공개 알림 배너 (관리자가 가림 설정했을 때 표시) -->
       <div id="hiddenNoticeBanner" class="hidden mb-3.5 rounded-xl bg-purple-950/50 border border-purple-700/40 px-3.5 py-2.5 flex items-center gap-2.5">
         <span class="text-base">🙈</span>
@@ -192,7 +225,7 @@
         </p>
       </div>
 
-      <!-- 후보 무대 카드 목록 (즉시 렌더링 보장) -->
+      <!-- 후보 무대 카드 목록 -->
       <div id="stageListContainer" class="space-y-3"></div>
     </section>
 
@@ -246,7 +279,73 @@
       <!-- 관리자 컨트롤 패널 영역 -->
       <div id="adminPanelView" class="hidden py-4 space-y-5">
         
-        <!-- 1. 결과 공개/가리기 토글 -->
+        <!-- 1. 투표 마감 시간 및 제어 패널 -->
+        <div class="rounded-2xl bg-[#0d0a18] border border-purple-900/40 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-sm font-bold text-white">투표 마감 타이머 설정</h4>
+              <p id="adminDeadlineStatusDesc" class="text-xs text-gray-400 mt-0.5">현재 마감 시간이 설정되어 있지 않습니다.</p>
+            </div>
+            <span id="adminDeadlineStateBadge" class="px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 text-[11px] font-bold">
+              설정 안됨
+            </span>
+          </div>
+
+          <!-- 빠른 시간 추가 버튼 -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="setQuickDeadline(10)" class="py-1.5 rounded-lg bg-[#18122b] border border-purple-800/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
+              +10분 마감
+            </button>
+            <button type="button" onclick="setQuickDeadline(30)" class="py-1.5 rounded-lg bg-[#18122b] border border-purple-800/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
+              +30분 마감
+            </button>
+            <button type="button" onclick="setQuickDeadline(60)" class="py-1.5 rounded-lg bg-[#18122b] border border-purple-800/40 text-xs font-semibold text-purple-300 hover:bg-purple-900/40 transition">
+              +1시간 마감
+            </button>
+          </div>
+
+          <!-- 직접 날짜/시간 지정 -->
+          <div class="flex gap-2">
+            <input
+              type="datetime-local"
+              id="deadlineDatetimeInput"
+              class="flex-1 px-3 py-2 rounded-xl bg-[#0b0814] border border-purple-900/50 text-xs text-white focus:outline-none focus:border-purple-500"
+            />
+            <button type="button" onclick="applyCustomDeadline()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">
+              마감 시작
+            </button>
+          </div>
+
+          <!-- 마감 제어 버튼 (멈춤 / 다시 시작 / 무효) -->
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button
+              id="pauseDeadlineBtn"
+              type="button"
+              onclick="pauseDeadline()"
+              class="py-2 rounded-xl bg-amber-600/20 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-600/30 disabled:opacity-35 disabled:pointer-events-none transition"
+            >
+              ⏸ 멈춤
+            </button>
+            <button
+              id="resumeDeadlineBtn"
+              type="button"
+              onclick="resumeDeadline()"
+              class="py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold hover:bg-emerald-600/30 disabled:opacity-35 disabled:pointer-events-none transition"
+            >
+              ▶ 다시 시작
+            </button>
+            <button
+              id="voidDeadlineBtn"
+              type="button"
+              onclick="voidDeadline()"
+              class="py-2 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-600/30 disabled:opacity-35 disabled:pointer-events-none transition"
+            >
+              ✕ 마감 무효
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 결과 공개/가리기 토글 -->
         <div class="rounded-2xl bg-[#0d0a18] border border-purple-900/40 p-4 flex items-center justify-between">
           <div>
             <h4 class="text-sm font-bold text-white">투표 결과 공개 설정</h4>
@@ -257,7 +356,7 @@
           </button>
         </div>
 
-        <!-- 2. 관리자 전용 실시간 상세 집계 (가림 상태여도 항상 표시) -->
+        <!-- 3. 관리자 전용 실시간 상세 집계 -->
         <div>
           <div class="flex items-center justify-between mb-2">
             <h4 class="text-xs font-bold text-purple-300 uppercase tracking-wider">실시간 상세 득표 현황</h4>
@@ -266,7 +365,7 @@
           <div id="adminResultsList" class="space-y-2"></div>
         </div>
 
-        <!-- 3. 새 후보 무대 추가 -->
+        <!-- 4. 새 후보 무대 추가 -->
         <div class="pt-3 border-t border-purple-900/40">
           <h4 class="text-xs font-bold text-purple-300 mb-2.5">후보 무대 추가</h4>
           <div class="space-y-2">
@@ -278,7 +377,7 @@
           </div>
         </div>
 
-        <!-- 4. 투표 초기화 -->
+        <!-- 5. 투표 초기화 -->
         <div class="pt-2 flex justify-between items-center">
           <button onclick="resetAllVotes()" class="text-xs text-rose-400 hover:text-rose-300 underline">
             전체 투표수 초기화
@@ -298,10 +397,9 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, set, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     // [선택] 본인의 Firebase Realtime Database 설정이 있다면 아래 값을 교체하세요.
-    // 설정이 없거나 연결에 실패해도 자동으로 로컬 실시간 저장소 모드로 즉시 동작합니다.
     const firebaseConfig = {
       apiKey: "",
       authDomain: "",
@@ -313,10 +411,9 @@
     };
 
     const ADMIN_PIN = "1234";
-    const STORAGE_KEY_STATE = "bob_concert_vote_state_v2";
-    const STORAGE_KEY_USER = "bob_concert_current_user_v2";
+    const STORAGE_KEY_STATE = "bob_concert_vote_state_v3";
+    const STORAGE_KEY_USER = "bob_concert_current_user_v3";
 
-    // 기본 후보 무대 데이터 (페이지 오픈 즉시 렌더링됨)
     const defaultStages = [
       { id: "stage_1", team: "1팀 · 이클립스 (Eclipse)", song: "질풍가도 - 풀밴드 록 편곡", desc: "폭발적인 드럼 솔로와 강렬한 기타 리프 무대" },
       { id: "stage_2", team: "2팀 · 벨벳 노트 (Velvet Note)", song: "좋은 날 - 재즈 퓨전 ver.", desc: "화려한 브라스 세션과 3단 고음 라이브" },
@@ -324,18 +421,37 @@
       { id: "stage_4", team: "4팀 · 오로라 프로젝트", song: "한 페이지가 될 수 있게", desc: "관객 떼창을 이끈 청량한 피날레 무대" }
     ];
 
+    // deadline 상태 구조:
+    // status: 'none' (무효/미설정) | 'active' (카운트다운 진행중) | 'paused' (일시정지) | 'closed' (마감 완료)
+    // targetTimestamp: number | null (진행중일 때 목표 UNIX ms)
+    // remainingMs: number | null (일시정지일 때 남은 ms)
     let appState = {
       stages: [...defaultStages],
-      users: {}, // { "홍길동": { pin: "1234", votedStageId: "stage_1" } }
-      showResults: true
+      users: {},
+      showResults: true,
+      deadline: {
+        status: "none",
+        targetTimestamp: null,
+        remainingMs: null
+      }
     };
 
-    let currentUser = null; // { name: "홍길동", pin: "1234" }
+    let currentUser = null;
     let isAdminUnlocked = false;
     let db = null;
     let useFirebase = false;
 
-    // 1. 로컬 저장소에서 초기 상태 불러오기 (즉시 화면 표시용)
+    function normalizeDeadline(dl) {
+      if (!dl || typeof dl !== "object") {
+        return { status: "none", targetTimestamp: null, remainingMs: null };
+      }
+      return {
+        status: dl.status || "none",
+        targetTimestamp: dl.targetTimestamp || null,
+        remainingMs: typeof dl.remainingMs === "number" ? dl.remainingMs : null
+      };
+    }
+
     function loadFromLocal() {
       try {
         const savedState = localStorage.getItem(STORAGE_KEY_STATE);
@@ -345,7 +461,8 @@
             appState = {
               stages: parsed.stages,
               users: parsed.users || {},
-              showResults: typeof parsed.showResults === "boolean" ? parsed.showResults : true
+              showResults: typeof parsed.showResults === "boolean" ? parsed.showResults : true,
+              deadline: normalizeDeadline(parsed.deadline)
             };
           }
         }
@@ -366,7 +483,6 @@
       }
     }
 
-    // 2. Firebase 실시간 DB 초기화 (설정된 경우에만 활성화)
     async function initRealtimeSync() {
       if (!firebaseConfig.databaseURL) return;
       try {
@@ -385,7 +501,8 @@
             appState = {
               stages: data.stages || [...defaultStages],
               users: data.users || {},
-              showResults: typeof data.showResults === "boolean" ? data.showResults : true
+              showResults: typeof data.showResults === "boolean" ? data.showResults : true,
+              deadline: normalizeDeadline(data.deadline)
             };
             saveToLocal();
             renderAll();
@@ -398,7 +515,6 @@
       }
     }
 
-    // 상태 저장 동기화 함수
     async function persistState() {
       saveToLocal();
       renderAll();
@@ -411,15 +527,132 @@
       }
     }
 
-    // 다른 탭 간 실시간 동기화 지원
     window.addEventListener("storage", (e) => {
       if (e.key === STORAGE_KEY_STATE && e.newValue) {
-        appState = JSON.parse(e.newValue);
+        const parsed = JSON.parse(e.newValue);
+        appState = {
+          stages: parsed.stages || [...defaultStages],
+          users: parsed.users || {},
+          showResults: typeof parsed.showResults === "boolean" ? parsed.showResults : true,
+          deadline: normalizeDeadline(parsed.deadline)
+        };
         renderAll();
       }
     });
 
-    // 득표수 계산 헬퍼
+    // 마감 여부 판별 헬퍼
+    function isVotingClosed() {
+      const dl = appState.deadline;
+      if (dl.status === "closed") return true;
+      if (dl.status === "active" && dl.targetTimestamp && Date.now() >= dl.targetTimestamp) {
+        return true;
+      }
+      return false;
+    }
+
+    // 남은 시간 포맷팅 (HH:MM:SS)
+    function formatRemainingTime(ms) {
+      if (ms <= 0) return "00:00:00";
+      const totalSec = Math.ceil(ms / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+    }
+
+    // 1초마다 마감 카운트다운 갱신
+    setInterval(() => {
+      const dl = appState.deadline;
+      if (dl.status === "active" && dl.targetTimestamp) {
+        const left = dl.targetTimestamp - Date.now();
+        if (left <= 0) {
+          appState.deadline = {
+            status: "closed",
+            targetTimestamp: dl.targetTimestamp,
+            remainingMs: 0
+          };
+          persistState();
+          showToast("설정한 시간이 되어 투표가 자동 마감되었습니다!");
+        } else {
+          updateDeadlineUI();
+        }
+      }
+    }, 1000);
+
+    function updateDeadlineUI() {
+      const dl = appState.deadline;
+      const bar = document.getElementById("deadlineStatusBar");
+      const dot = document.getElementById("deadlineDot");
+      const label = document.getElementById("deadlineLabel");
+      const countdownEl = document.getElementById("deadlineCountdownText");
+
+      if (dl.status === "none") {
+        bar.classList.add("hidden");
+      } else if (dl.status === "active") {
+        const left = Math.max(0, (dl.targetTimestamp || 0) - Date.now());
+        bar.classList.remove("hidden");
+        dot.className = "w-2 h-2 rounded-full bg-purple-400 animate-pulse";
+        label.className = "text-xs font-semibold text-purple-200";
+        label.textContent = "투표 마감까지 남은 시간";
+        countdownEl.className = "text-xs font-extrabold font-mono tracking-wider text-purple-300 bg-purple-950/90 border border-purple-700/40 px-2.5 py-1 rounded-lg";
+        countdownEl.textContent = formatRemainingTime(left);
+      } else if (dl.status === "paused") {
+        bar.classList.remove("hidden");
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        label.className = "text-xs font-semibold text-amber-300";
+        label.textContent = "마감 타이머 일시정지됨";
+        countdownEl.className = "text-xs font-extrabold font-mono tracking-wider text-amber-300 bg-amber-950/60 border border-amber-600/40 px-2.5 py-1 rounded-lg";
+        countdownEl.textContent = formatRemainingTime(dl.remainingMs || 0);
+      } else if (dl.status === "closed") {
+        bar.classList.remove("hidden");
+        dot.className = "w-2 h-2 rounded-full bg-rose-500";
+        label.className = "text-xs font-bold text-rose-400";
+        label.textContent = "투표가 마감되었습니다";
+        countdownEl.className = "text-xs font-extrabold tracking-wider text-rose-300 bg-rose-950/70 border border-rose-700/50 px-2.5 py-1 rounded-lg";
+        countdownEl.textContent = "마감 완료";
+      }
+
+      // 관리자 모달 내 마감 컨트롤 상태 동기화
+      if (isAdminUnlocked) {
+        const desc = document.getElementById("adminDeadlineStatusDesc");
+        const badge = document.getElementById("adminDeadlineStateBadge");
+        const pauseBtn = document.getElementById("pauseDeadlineBtn");
+        const resumeBtn = document.getElementById("resumeDeadlineBtn");
+        const voidBtn = document.getElementById("voidDeadlineBtn");
+
+        if (dl.status === "none") {
+          desc.textContent = "현재 마감 시간이 설정되어 있지 않습니다.";
+          badge.textContent = "설정 안됨";
+          badge.className = "px-2.5 py-1 rounded-lg bg-gray-800 text-gray-300 text-[11px] font-bold";
+          pauseBtn.disabled = true;
+          resumeBtn.disabled = true;
+          voidBtn.disabled = true;
+        } else if (dl.status === "active") {
+          const left = Math.max(0, (dl.targetTimestamp || 0) - Date.now());
+          desc.textContent = `마감 카운트다운 진행중 (${formatRemainingTime(left)} 남음)`;
+          badge.textContent = "진행중";
+          badge.className = "px-2.5 py-1 rounded-lg bg-purple-600/30 text-purple-300 text-[11px] font-bold";
+          pauseBtn.disabled = false;
+          resumeBtn.disabled = true;
+          voidBtn.disabled = false;
+        } else if (dl.status === "paused") {
+          desc.textContent = `타이머 일시정지됨 (${formatRemainingTime(dl.remainingMs || 0)} 보관중)`;
+          badge.textContent = "일시정지";
+          badge.className = "px-2.5 py-1 rounded-lg bg-amber-600/30 text-amber-300 text-[11px] font-bold";
+          pauseBtn.disabled = true;
+          resumeBtn.disabled = false;
+          voidBtn.disabled = false;
+        } else if (dl.status === "closed") {
+          desc.textContent = "투표가 완전히 마감되어 참여가 차단되었습니다.";
+          badge.textContent = "마감됨";
+          badge.className = "px-2.5 py-1 rounded-lg bg-rose-600/30 text-rose-300 text-[11px] font-bold";
+          pauseBtn.disabled = true;
+          resumeBtn.disabled = true;
+          voidBtn.disabled = false;
+        }
+      }
+    }
+
     function getVoteCounts() {
       const counts = {};
       appState.stages.forEach(s => { counts[s.id] = 0; });
@@ -434,13 +667,31 @@
       return { counts, total };
     }
 
-    // 전체 UI 렌더링
     function renderAll() {
+      // 만료 시간 도달 체크
+      if (appState.deadline.status === "active" && appState.deadline.targetTimestamp && Date.now() >= appState.deadline.targetTimestamp) {
+        appState.deadline = {
+          status: "closed",
+          targetTimestamp: appState.deadline.targetTimestamp,
+          remainingMs: 0
+        };
+        saveToLocal();
+      }
+
+      const closed = isVotingClosed();
       const { counts, total } = getVoteCounts();
 
-      // 상단 누적 투표수 & 공개 상태 업데이트
-      document.getElementById("totalVotesCount").textContent = appState.showResults ? total : "비공개";
-      
+      // 상단 누적 투표수 & 공개 상태
+      const totalCountEl = document.getElementById("totalVotesCount");
+      const totalUnitEl = document.getElementById("totalVotesUnit");
+      if (appState.showResults) {
+        totalCountEl.textContent = total;
+        totalUnitEl.classList.remove("hidden");
+      } else {
+        totalCountEl.textContent = "비공개";
+        totalUnitEl.classList.add("hidden");
+      }
+
       const visBadge = document.getElementById("visibilityStatusBadge");
       if (appState.showResults) {
         visBadge.className = "mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400";
@@ -449,6 +700,8 @@
         visBadge.className = "mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-amber-400";
         visBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>결과 가림중</span>`;
       }
+
+      updateDeadlineUI();
 
       // 로그인 여부에 따른 뷰 전환
       const authSection = document.getElementById("authSection");
@@ -471,7 +724,11 @@
         const bottomStatusText = document.getElementById("bottomStatusText");
         const bottomVoteChip = document.getElementById("bottomVoteChip");
 
-        if (myStage) {
+        if (closed) {
+          bottomStatusText.textContent = myStage ? `, 최종 투표가 확정되었습니다.` : `, 투표가 마감되었습니다.`;
+          bottomVoteChip.textContent = myStage ? `🔒 ${myStage.team.split("·")[0].trim()} 확정` : "투표 마감";
+          bottomVoteChip.className = "px-3 py-1.5 rounded-lg bg-rose-950/90 border border-rose-700/50 text-xs font-bold text-rose-300";
+        } else if (myStage) {
           bottomStatusText.textContent = `, 투표가 반영되었습니다!`;
           bottomVoteChip.textContent = `✓ ${myStage.team.split("·")[0].trim()} 선택됨`;
           bottomVoteChip.className = "px-3 py-1.5 rounded-lg bg-purple-600 text-xs font-bold text-white shadow-md shadow-purple-900/50";
@@ -488,7 +745,14 @@
         bottomStatusBar.classList.add("hidden");
       }
 
-      // 비공개 배너 제어
+      // 마감 안내 배너 & 비공개 배너 제어
+      const closedNoticeBanner = document.getElementById("closedNoticeBanner");
+      if (closed) {
+        closedNoticeBanner.classList.remove("hidden");
+      } else {
+        closedNoticeBanner.classList.add("hidden");
+      }
+
       const hiddenNoticeBanner = document.getElementById("hiddenNoticeBanner");
       if (appState.showResults) {
         hiddenNoticeBanner.classList.add("hidden");
@@ -496,7 +760,7 @@
         hiddenNoticeBanner.classList.remove("hidden");
       }
 
-      // 후보 무대 카드 목록 렌더링 (절대 빈 스켈레톤으로 남지 않도록 즉시 생성)
+      // 후보 무대 카드 목록 렌더링
       document.getElementById("stageCountLabel").textContent = `총 ${appState.stages.length}팀`;
       const container = document.getElementById("stageListContainer");
       const myVotedId = currentUser ? appState.users[currentUser.name]?.votedStageId : null;
@@ -506,8 +770,20 @@
         const percent = total > 0 ? Math.round((voteCount / total) * 100) : 0;
         const isSelected = myVotedId === stage.id;
 
+        let btnText = isSelected ? '선택됨 ✓' : '투표하기';
+        let btnClass = isSelected
+          ? 'bg-purple-600 text-white shadow-lg shadow-purple-700/40'
+          : 'bg-[#221b38] text-purple-200 border border-purple-700/40 hover:bg-purple-800/40';
+
+        if (closed) {
+          btnText = isSelected ? '투표 확정 ✓' : '마감됨';
+          btnClass = isSelected
+            ? 'bg-purple-800/80 text-purple-100 border border-purple-500/40'
+            : 'bg-gray-900 text-gray-500 border border-gray-800';
+        }
+
         return `
-          <div onclick="castVote('${stage.id}')" class="cursor-pointer rounded-2xl p-4 transition-all duration-200 ${isSelected ? 'neon-card-selected' : 'bg-[#141022] neon-border hover:bg-[#1a152c]'}">
+          <div onclick="castVote('${stage.id}')" class="${closed ? 'cursor-not-allowed opacity-90' : 'cursor-pointer'} rounded-2xl p-4 transition-all duration-200 ${isSelected ? 'neon-card-selected' : 'bg-[#141022] neon-border hover:bg-[#1a152c]'}">
             <div class="flex items-start justify-between gap-3">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
@@ -518,12 +794,8 @@
                 ${stage.desc ? `<p class="text-xs text-gray-400 mt-1 line-clamp-1">${escapeHtml(stage.desc)}</p>` : ''}
               </div>
 
-              <button type="button" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
-                isSelected 
-                  ? 'bg-purple-600 text-white shadow-lg shadow-purple-700/40' 
-                  : 'bg-[#221b38] text-purple-200 border border-purple-700/40 hover:bg-purple-800/40'
-              }">
-                ${isSelected ? '선택됨 ✓' : '투표하기'}
+              <button type="button" ${closed ? 'disabled' : ''} class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition ${btnClass}">
+                ${btnText}
               </button>
             </div>
 
@@ -540,14 +812,13 @@
             ` : `
               <div class="mt-3 pt-2.5 border-t border-purple-900/20 flex items-center justify-between text-[11px] text-gray-500">
                 <span>득표수 집계 비공개</span>
-                <span>${isSelected ? '투표 완료' : '터치하여 투표'}</span>
+                <span>${closed ? '투표 마감' : (isSelected ? '투표 완료' : '터치하여 투표')}</span>
               </div>
             `}
           </div>
         `;
       }).join("");
 
-      // 관리자 패널이 열려 있다면 관리자 통계도 실시간 업데이트
       renderAdminPanel(counts, total);
     }
 
@@ -568,8 +839,6 @@
 
       document.getElementById("adminTotalVotesBadge").textContent = `총 ${total}표`;
       const adminList = document.getElementById("adminResultsList");
-
-      // 득표순 정렬 표시
       const sorted = [...appState.stages].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0));
 
       adminList.innerHTML = sorted.map((stage, idx) => {
@@ -605,14 +874,12 @@
       const pinInput = document.getElementById("loginPin").value.trim();
       const errorEl = document.getElementById("authErrorMsg");
 
-      // 공백 포함 여부 및 정확히 3글자 검증
       if (/\s/.test(nameInput) || Array.from(nameInput).length !== 3) {
         errorEl.textContent = "이름은 공백 없이 정확히 3글자만 입력할 수 있습니다.";
         errorEl.classList.remove("hidden");
         return;
       }
 
-      // 숫자 4자리 검증
       if (!/^\d{4}$/.test(pinInput)) {
         errorEl.textContent = "비밀번호는 숫자 4자리로만 입력해야 합니다.";
         errorEl.classList.remove("hidden");
@@ -643,7 +910,6 @@
       renderAll();
     };
 
-    // 로그아웃
     window.handleLogoutClick = function() {
       currentUser = null;
       localStorage.removeItem(STORAGE_KEY_USER);
@@ -653,8 +919,12 @@
       showToast("로그아웃 되었습니다.");
     };
 
-    // 투표 실행 (1인 1표, 재선택 시 변경)
     window.castVote = async function(stageId) {
+      if (isVotingClosed()) {
+        showToast("투표가 마감되어 변경할 수 없습니다.");
+        return;
+      }
+
       if (!currentUser || !currentUser.name) {
         showToast("먼저 3글자 이름으로 로그인해주세요.");
         return;
@@ -675,12 +945,92 @@
       showToast("소중한 한 표가 실시간으로 반영되었습니다!");
     };
 
+    // 관리자 마감 제어 함수들
+    function formatDatetimeLocalValue(timestamp) {
+      const d = new Date(timestamp);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    window.setQuickDeadline = async function(minutes) {
+      const target = Date.now() + minutes * 60 * 1000;
+      document.getElementById("deadlineDatetimeInput").value = formatDatetimeLocalValue(target);
+      appState.deadline = {
+        status: "active",
+        targetTimestamp: target,
+        remainingMs: null
+      };
+      await persistState();
+      showToast(`${minutes}분 후 투표가 마감되도록 설정했습니다.`);
+    };
+
+    window.applyCustomDeadline = async function() {
+      const val = document.getElementById("deadlineDatetimeInput").value;
+      if (!val) {
+        showToast("마감할 날짜와 시간을 먼저 선택해주세요.");
+        return;
+      }
+      const target = new Date(val).getTime();
+      if (isNaN(target) || target <= Date.now()) {
+        showToast("현재 시각보다 이후의 시간을 선택해주세요.");
+        return;
+      }
+      appState.deadline = {
+        status: "active",
+        targetTimestamp: target,
+        remainingMs: null
+      };
+      await persistState();
+      showToast("투표 마감 타이머가 시작되었습니다.");
+    };
+
+    window.pauseDeadline = async function() {
+      const dl = appState.deadline;
+      if (dl.status !== "active" || !dl.targetTimestamp) return;
+      const left = Math.max(1000, dl.targetTimestamp - Date.now());
+      appState.deadline = {
+        status: "paused",
+        targetTimestamp: null,
+        remainingMs: left
+      };
+      await persistState();
+      showToast("투표 마감 타이머를 일시정지했습니다.");
+    };
+
+    window.resumeDeadline = async function() {
+      const dl = appState.deadline;
+      if (dl.status !== "paused" || !dl.remainingMs) return;
+      const target = Date.now() + dl.remainingMs;
+      document.getElementById("deadlineDatetimeInput").value = formatDatetimeLocalValue(target);
+      appState.deadline = {
+        status: "active",
+        targetTimestamp: target,
+        remainingMs: null
+      };
+      await persistState();
+      showToast("투표 마감 타이머를 다시 시작했습니다.");
+    };
+
+    window.voidDeadline = async function() {
+      appState.deadline = {
+        status: "none",
+        targetTimestamp: null,
+        remainingMs: null
+      };
+      document.getElementById("deadlineDatetimeInput").value = "";
+      await persistState();
+      showToast("투표 마감이 무효(해제) 처리되어 다시 투표할 수 있습니다.");
+    };
+
     // 관리자 모달 제어
     window.openAdminModal = function() {
       document.getElementById("adminModal").classList.remove("hidden");
       if (isAdminUnlocked) {
         document.getElementById("adminLoginView").classList.add("hidden");
         document.getElementById("adminPanelView").classList.remove("hidden");
+        if (appState.deadline.status === "active" && appState.deadline.targetTimestamp) {
+          document.getElementById("deadlineDatetimeInput").value = formatDatetimeLocalValue(appState.deadline.targetTimestamp);
+        }
         renderAll();
       } else {
         document.getElementById("adminLoginView").classList.remove("hidden");
@@ -700,20 +1050,21 @@
         isAdminUnlocked = true;
         document.getElementById("adminLoginView").classList.add("hidden");
         document.getElementById("adminPanelView").classList.remove("hidden");
+        if (appState.deadline.status === "active" && appState.deadline.targetTimestamp) {
+          document.getElementById("deadlineDatetimeInput").value = formatDatetimeLocalValue(appState.deadline.targetTimestamp);
+        }
         renderAll();
       } else {
         document.getElementById("adminPinError").classList.remove("hidden");
       }
     };
 
-    // 결과 공개 / 가리기 토글
     window.toggleResultsVisibility = async function() {
       appState.showResults = !appState.showResults;
       await persistState();
       showToast(appState.showResults ? "투표 결과가 공개되었습니다." : "투표 결과가 비공개(가림) 처리되었습니다.");
     };
 
-    // 후보 무대 추가
     window.addNewStage = async function() {
       const team = document.getElementById("newTeamInput").value.trim();
       const song = document.getElementById("newSongInput").value.trim();
@@ -734,7 +1085,6 @@
       showToast("새 후보 무대가 등록되었습니다.");
     };
 
-    // 후보 무대 삭제
     window.deleteStage = async function(stageId) {
       if (appState.stages.length <= 1) {
         showToast("최소 1개의 후보 무대는 유지되어야 합니다.");
@@ -745,7 +1095,6 @@
       showToast("후보 무대가 삭제되었습니다.");
     };
 
-    // 전체 투표 초기화
     window.resetAllVotes = async function() {
       Object.keys(appState.users).forEach(name => {
         appState.users[name].votedStageId = null;
@@ -772,7 +1121,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 페이지 로드 즉시 실행 (스켈레톤 대기 없이 바로 렌더링)
     loadFromLocal();
     renderAll();
     initRealtimeSync();
