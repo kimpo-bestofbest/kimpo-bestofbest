@@ -1,879 +1,1110 @@
-
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>김포대 퍼포먼스 수업 | 공연 승부예측</title>
-<style>
-:root{--bg:#10131b;--panel:#191e2a;--panel2:#202737;--text:#f4f6fb;--muted:#9ba6b8;--accent:#a78bfa;--accent2:#7c5ce7;--line:#30394b;--green:#56d6a0;--red:#ff7b86}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#24203c 0,#10131b 48%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.top-notice{background:linear-gradient(90deg,#342659,#232942);border:1px solid #6b54a3;border-radius:14px;padding:13px 16px;margin-bottom:18px;display:none;align-items:center;gap:10px;line-height:1.5;font-size:13px;color:#efeaff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.top-notice-badge{background:var(--accent2);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
-.brand{font-weight:900;font-size:22px;letter-spacing:-1px}
-.brand span{color:var(--accent)}
-.tag{color:var(--muted);font-size:13px;margin-top:4px}
-.profile{background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:14px;display:flex;align-items:center;gap:10px}
-.points{font-weight:800;color:#d7caff}
-.hero{padding:30px;border:1px solid #40365e;border-radius:24px;background:linear-gradient(120deg,#30264c,#1c2435 70%);margin-bottom:22px}
-.eyebrow{font-size:12px;color:#c6b6ff;font-weight:800;letter-spacing:1.5px}
-.hero h1{font-size:clamp(27px,5vw,42px);margin:9px 0 8px;letter-spacing:-1.5px}
-.hero p{margin:0;color:#c2c7d4;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}
-.stat{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px}
-.stat small{color:var(--muted)}
-.stat strong{display:block;font-size:22px;margin-top:5px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 14px}
-.section-head h2{font-size:20px;margin:0}
-.section-head span{font-size:12px;color:var(--muted)}
-.teams{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.team{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden}
-.team.selected{border-color:var(--accent);box-shadow:0 0 0 1px #a78bfa44}
-.team-top{display:flex;justify-content:space-between;gap:10px}
-.team h3{margin:0;font-size:18px}
-.genre{font-size:12px;color:var(--muted);margin-top:5px}
-.team-actions{display:flex;gap:7px;margin-top:13px}
-.bar{height:7px;background:#30394b;border-radius:20px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),#c4a9ff);border-radius:20px}
-.bar.pt i{background:linear-gradient(90deg,#2fa877,var(--green))}
-.percent{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:7px 0 14px}
-.res-item{padding:11px 0;border-bottom:1px solid var(--line)}
-.res-item:last-child{border:0}
-.res-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:6px}
-.res-sub{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:5px 0 4px}
-button{border:0;border-radius:11px;padding:11px 14px;background:var(--accent2);color:white;font-weight:800;cursor:pointer;font-size:14px}
-button:hover{filter:brightness(1.12)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.secondary{background:#30394b;color:#e3e7ef}
-.danger{background:#783b48;color:#fff}
-.small{padding:8px 11px;font-size:12px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
-.formrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.field{background:#101520;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;min-width:0;flex:1;font:inherit}
-.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:9px}
-.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.rankrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
-.rankrow:last-child{border:0}
-.rankleft{display:flex;align-items:center;gap:10px}
-.ranknum{width:25px;height:25px;display:grid;place-items:center;background:#30394b;border-radius:8px;font-size:12px;font-weight:800}
-.rankpoints{font-weight:800;color:#d7caff}
-.my-rank{background:#282338;border:1px solid #51416f;border-radius:12px;padding:12px;margin-bottom:14px}
-.my-rank strong{color:#d7caff;font-size:20px}
-.rank-tabs{display:flex;gap:8px;margin:14px 0}
-.rank-tab{flex:1;background:#101520;color:var(--muted);border:1px solid var(--line)}
-.rank-tab.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
-.notice{background:#282338;border:1px solid #51416f;border-radius:12px;padding:12px;color:#d7caff;font-size:12px;line-height:1.5;margin-top:16px}
-.admin{display:none}
-.admin.open{display:block}
-.pill{font-size:11px;background:#30394b;color:#cbd3e1;padding:5px 8px;border-radius:20px;white-space:nowrap}
-.att-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#231d38;border:1px solid #55447a;border-radius:16px;padding:14px 18px;margin-bottom:18px}
-.modal-bg{position:fixed;inset:0;background:rgba(8,10,16,.78);display:none;place-items:center;padding:18px;z-index:100}
-.modal-bg.open{display:grid}
-.modal{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;width:100%;max-width:380px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.tab{background:#101520;color:var(--muted);border:1px solid var(--line)}
-.tab.active{background:var(--accent2);color:white;border-color:var(--accent2)}
-.warn-text{color:var(--red);font-size:11px;margin-top:10px;line-height:1.5}
-footer{text-align:center;color:#6f7a8d;font-size:11px;margin-top:35px}
-@media(max-width:700px){.teams,.two{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.hero{padding:22px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Best of Best 콘서트에서 다시 보고 싶은 무대</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0d0d12',
+                        darkcard: '#171721',
+                        darkborder: '#262636',
+                        neonpurple: '#8b5cf6',
+                        neonviolet: '#a855f7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0d0d12;
+            color: #f3f4f6;
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e2e42;
+            border-radius: 4px;
+        }
+        /* 네온 글로우 효과 */
+        .purple-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+        }
+        .purple-glow-strong {
+            box-shadow: 0 4px 24px rgba(168, 85, 247, 0.4);
+        }
+        .progress-transition {
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* 모달 애니메이션 */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="top-notice" id="topNoticeBar">
-    <span class="top-notice-badge">공지</span>
-    <span id="topNoticeText"></span>
-  </div>
+<body class="min-h-screen flex justify-center bg-[#07070a]">
 
-  <header class="top">
-    <div>
-      <div class="brand">김포대 <span>퍼포먼스 수업</span> ✦</div>
-      <div class="tag">오늘의 무대, 베오베를 예측해 보세요.</div>
-    </div>
-    <div class="profile" id="profileBox">
-      <span id="userLabel">로그인이 필요합니다</span>
-      <span class="points" id="profilePoints" style="display:none">1,000 P</span>
-      <button class="small" id="authBtn" onclick="openAuthModal('login')">로그인 / 회원가입</button>
-      <button class="secondary small" id="logoutBtn" style="display:none" onclick="logout()">로그아웃</button>
-    </div>
-  </header>
+    <!-- 모바일 최적화 메인 컨테이너 (최대 480px) -->
+    <div id="app" class="w-full max-w-[480px] min-h-screen bg-darkbg relative flex flex-col border-x border-darkborder/60 shadow-2xl pb-24">
+        
+        <!-- 상단 헤더 -->
+        <header class="sticky top-0 z-30 bg-darkbg/85 backdrop-blur-md border-b border-darkborder px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-neonviolet animate-pulse"></span>
+                <span class="text-xs font-bold tracking-wider uppercase text-purple-400">LIVE ENCORE VOTE</span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- 사용자 상태 / 로그인 버튼 -->
+                <div id="user-badge-area">
+                    <button onclick="openAuthModal()" class="text-xs font-semibold bg-darkcard hover:bg-darkborder text-gray-200 border border-darkborder px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-user text-purple-400 text-[11px]"></i>
+                        <span>로그인 / 가입</span>
+                    </button>
+                </div>
 
-  <div class="att-bar" id="attendanceBar" style="display:none">
-    <div>
-      <b style="color:#dfd4ff">✦ 출석체크 진행 중!</b>
-      <div class="hint" id="attendanceInfo" style="margin-top:3px">지금 출석하면 1,000 P를 받습니다. (1회 한정)</div>
-    </div>
-    <button id="attendanceBtn" onclick="claimAttendance()">출석체크 (+1,000 P)</button>
-  </div>
+                <!-- 관리자 모드 버튼 -->
+                <button onclick="openAdminGate()" id="admin-btn" class="text-xs font-semibold bg-purple-950/50 hover:bg-purple-900/60 text-purple-300 border border-purple-700/50 px-2.5 py-1.5 rounded-full transition flex items-center gap-1" title="관리자 페이지">
+                    <i class="fa-solid fa-shield-halved text-[11px]"></i>
+                    <span>관리자</span>
+                </button>
+            </div>
+        </header>
 
-  <section class="hero">
-    <div class="eyebrow">CAMPUS STAGE PREDICTION</div>
-    <h1>오늘의 Best Of Best는??</h1>
-    <p>로그인 후 마음에 드는 팀에 투표하고 포인트를 걸어보세요.<br>베오베를 맞히면 전체 배팅 포인트를 배팅 비율에 따라 나눠 갖습니다.</p>
-  </section>
+        <!-- 히어로 배너 영역 -->
+        <section class="px-5 pt-6 pb-5 relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-48 h-48 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-12 -left-16 w-40 h-40 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[11px] font-semibold mb-3">
+                    <i class="fa-solid fa-fire text-purple-400"></i>
+                    <span>실시간 앙코르 무대 투표</span>
+                </div>
+                <h1 class="text-2xl sm:text-[26px] font-black leading-tight tracking-tight text-white mb-2">
+                    Best of Best 콘서트에서<br>
+                    <span class="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">다시 보고 싶은 무대</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                    가장 전율이 넘쳤던 최고의 무대에 투표해주세요!<br>
+                    1인 1표 실시간으로 집계됩니다. (투표 변경 가능)
+                </p>
+            </div>
 
-  <section class="stats">
-    <div class="stat"><small>내 누적 포인트</small><strong id="myPoints">-</strong></div>
-    <div class="stat"><small>이번 라운드 투표</small><strong id="myVote">0회</strong></div>
-    <div class="stat"><small>참여 팀 수</small><strong id="teamCount">4팀</strong></div>
-  </section>
+            <!-- 실시간 집계 요약 카드 -->
+            <div class="mt-5 bg-darkcard border border-darkborder rounded-2xl p-4 flex items-center justify-between purple-glow">
+                <div>
+                    <span class="text-[11px] text-gray-400 block mb-0.5">현재 누적 투표수</span>
+                    <div id="total-votes-display" class="text-xl font-extrabold text-white flex items-baseline gap-1.5">
+                        <span>0</span><span class="text-xs font-medium text-purple-400">표</span>
+                    </div>
+                </div>
+                <div class="h-8 w-[1px] bg-darkborder"></div>
+                <div class="text-right">
+                    <span class="text-[11px] text-gray-400 block mb-0.5">결과 공개 상태</span>
+                    <div id="visibility-status-badge" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>실시간 공개중</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <div class="section-head"><h2>참가 무대</h2><span>팀을 선택해 예측에 참여하세요</span></div>
-  <section class="teams" id="teams"></section>
-
-  <section class="box" id="betBox">
-    <div class="section-head" style="margin:0"><h2>예측 참여하기</h2><span>가상 포인트 사용</span></div>
-    <div class="formrow">
-      <select class="field" id="teamSelect" aria-label="예측할 팀"></select>
-      <input class="field" id="stake" type="number" min="1" step="50" value="100" placeholder="걸 포인트">
-      <button onclick="placeBet()">투표하고 포인트 걸기</button>
-    </div>
-    <div class="hint">팀당 한 번 참여할 수 있습니다. 우승팀에 배팅한 사람들은 자신이 건 포인트 비율에 따라 전체 배팅 포인트를 나눠 받습니다.</div>
-    <div id="betMessage" class="hint"></div>
-  </section>
-
-  <div class="two">
-    <section class="box">
-      <div class="section-head" style="margin:0 0 8px"><h2>참여 현황</h2><span id="resultsSummary">투표 및 포인트 비율</span></div>
-      <div id="results"></div>
-    </section>
-
-    <section class="box">
-      <div class="section-head" style="margin:0 0 8px">
-        <h2>누적 포인트 랭킹</h2>
-        <span>실시간 순위</span>
-      </div>
-      <div class="my-rank" id="myRankBox">
-        <div class="hint" style="margin:0">로그인하면 내 전체 순위를 확인할 수 있습니다.</div>
-      </div>
-      <div class="rank-tabs">
-        <button class="rank-tab active" id="allRankTab" onclick="switchRanking('all')">전체 랭킹</button>
-        <button class="rank-tab" id="topRankTab" onclick="switchRanking('top')">상위 랭킹 TOP 10</button>
-      </div>
-      <div id="ranking"></div>
-    </section>
-  </div>
-
-  <section class="box">
-    <div class="section-head" style="margin:0">
-      <h2>운영자 메뉴</h2>
-      <button class="secondary small" onclick="toggleAdmin()">열기 / 닫기</button>
-    </div>
-    <div class="admin" id="admin">
-      <p class="hint">실시간 DB 연결 버전입니다. 공지 등록, 출석체크, 베오베 정산이 모든 사용자에게 즉시 반영됩니다.</p>
-      <div class="formrow">
-        <input class="field" id="adminNoticeInput" placeholder="맨 위에 띄울 공지사항 내용을 입력하세요">
-        <button onclick="updateNotice()">공지 띄우기</button>
-        <button class="secondary" onclick="clearNotice()">공지 내리기</button>
-      </div>
-      <div class="formrow">
-        <button id="toggleAttendanceBtn" onclick="toggleAttendance()">출석체크 열기 (+1,000 P)</button>
-        <span class="hint" id="attendanceCountLabel" style="align-self:center;margin:0">현재 출석 상태: 닫힘 (0명 출석)</span>
-      </div>
-      <div class="formrow">
-        <input class="field" id="adminTeamName" placeholder="팀 이름">
-        <input class="field" id="adminGenre" placeholder="장르">
-        <button onclick="addTeam()">팀 추가</button>
-      </div>
-      <div class="formrow">
-        <select class="field" id="winnerSelect"></select>
-        <button onclick="settle()">베오베 발표 및 포인트 정산</button>
-        <button class="secondary" onclick="resetRound()">라운드 초기화 (포인트 유지)</button>
-        <button class="secondary" onclick="resetAll()">전체 리셋 (포인트 포함)</button>
-      </div>
-      <div id="adminMessage" class="hint"></div>
-    </div>
-  </section>
-
-  <div class="notice">Firebase Firestore 실시간 데이터베이스와 연결되어 있습니다. 정산 및 출석으로 받은 포인트는 계정에 계속 누적됩니다.</div>
-  <footer>김포대 퍼포먼스 수업 · Campus Stage Prediction · 가상 포인트 전용</footer>
-</div>
-
-<div class="modal-bg" id="authModal" onclick="if(event.target===this)closeAuthModal()">
-  <div class="modal">
-    <div class="tabs">
-      <button class="tab active" id="tabLogin" onclick="switchAuthTab('login')">로그인</button>
-      <button class="tab" id="tabSignup" onclick="switchAuthTab('signup')">회원가입</button>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <input class="field" id="authName" placeholder="본인 이름 (아이디로 사용됩니다)" maxlength="16" autocomplete="username">
-      <input class="field" id="authPass" type="password" placeholder="비밀번호 4자리" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="current-password">
-      <button id="authSubmitBtn" onclick="submitAuth()">로그인</button>
-    </div>
-    <div id="authNotice" class="warn-text" style="display:none">
-      ※ 아이디 분실시 도와드릴 수 없습니다.<br>
-      ※ 아이디를 본인 이름으로 하지 않을 시 계정이 삭제될 수 있습니다.<br>
-      ※ 이름은 최대 3글자까지 설정할 수 있습니다.<br>
-      ※ 비밀번호는 숫자 4자리로 설정해야 합니다.
-    </div>
-    <div id="authError" class="hint" style="color:var(--red)"></div>
-    <div style="text-align:right;margin-top:12px">
-      <button class="secondary small" onclick="closeAuthModal()">닫기</button>
-    </div>
-  </div>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCErpBG2b3StHeKb94CpYdxIcnC4q9Y4tc",
-  authDomain: "bestofbest-109ac.firebaseapp.com",
-  projectId: "bestofbest-109ac",
-  storageBucket: "bestofbest-109ac.firebasestorage.app",
-  messagingSenderId: "650486715113",
-  appId: "1:650486715113:web:bf382af7b826cada01d678",
-  measurementId: "G-0L8Z3CB7Z2"
-};
-
-const ADMIN_PASS = "1234";
-const ATTENDANCE_REWARD = 1000;
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const roomRef = doc(db, "stages", "current_stage");
-
-const initialTeams = [
-  {id:1,name:"팀 A",genre:"밴드 · 록"},
-  {id:2,name:"팀 B",genre:"재즈 · 퓨전"},
-  {id:3,name:"팀 C",genre:"어쿠스틱 · 팝"},
-  {id:4,name:"팀 D",genre:"댄스 · 퍼포먼스"}
-];
-
-const SESSION_KEY = "stagepick_logged_user_v1";
-let currentUser = localStorage.getItem(SESSION_KEY) || null;
-let authMode = "login";
-let adminAuthed = false;
-let rankingMode = "all";
-
-let state = {
-  teams: initialTeams,
-  bets: [],
-  settled: false,
-  winner: null,
-  users: {},
-  attendanceOpen: false,
-  attendanceUsers: [],
-  notice: ""
-};
-
-function getMe() {
-  if (!currentUser || !state.users[currentUser]) return null;
-  return state.users[currentUser];
-}
-
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function totalVotes(id) {
-  return state.bets.filter(b => b.team === id).length;
-}
-
-function totalStake(id) {
-  return state.bets.filter(b => b.team === id).reduce((a,b) => a + Number(b.amount || 0),0);
-}
-
-async function saveState() {
-  await setDoc(roomRef, {
-    teams: state.teams,
-    bets: state.bets,
-    settled: state.settled,
-    winner: state.winner,
-    users: state.users,
-    attendanceOpen: state.attendanceOpen,
-    attendanceUsers: state.attendanceUsers,
-    notice: state.notice
-  });
-}
-
-function renderRanking() {
-  const ranked = Object.entries(state.users)
-    .map(([id,u]) => ({id,...u}))
-    .sort((a,b) => Number(b.points || 0) - Number(a.points || 0));
-
-  const myRank = ranked.findIndex(u => u.id === currentUser);
-  const myRankBox = document.getElementById("myRankBox");
-
-  if (currentUser && myRank !== -1) {
-    const me = ranked[myRank];
-    myRankBox.innerHTML = `
-      <div class="hint" style="margin:0 0 4px">내 현재 순위</div>
-      <strong>${myRank + 1}위</strong>
-      <span style="float:right;color:var(--muted);font-size:13px">${Number(me.points || 0).toLocaleString()} P</span>
-    `;
-  } else {
-    myRankBox.innerHTML = `<div class="hint" style="margin:0">로그인하면 내 전체 순위를 확인할 수 있습니다.</div>`;
-  }
-
-  const visible = rankingMode === "top" ? ranked.slice(0,10) : ranked;
-
-  document.getElementById("ranking").innerHTML = visible.length
-    ? visible.map((u,i) => `
-      <div class="rankrow">
-        <div class="rankleft">
-          <span class="ranknum">${i+1}</span>
-          <b>${esc(u.name)}</b>
-          ${u.id === currentUser ? '<span class="pill">나</span>' : ''}
+        <!-- 비공개 안내 배너 (관리자가 가리기 설정 시 노출) -->
+        <div id="hidden-notice-banner" class="hidden mx-5 mb-4 bg-purple-950/40 border border-purple-500/30 rounded-xl p-3.5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center shrink-0 text-purple-300">
+                <i class="fa-solid fa-eye-slash"></i>
+            </div>
+            <div class="text-xs text-purple-200 leading-snug">
+                <strong class="font-bold text-white block mb-0.5">현재 투표 득표수가 비공개 처리되었습니다.</strong>
+                투표는 정상적으로 참여 가능하며, 결과는 추후 공개됩니다.
+            </div>
         </div>
-        <span class="rankpoints">${Number(u.points || 0).toLocaleString()} P</span>
-      </div>
-    `).join("")
-    : `<div class="hint">아직 가입한 회원이 없습니다.</div>`;
 
-  document.getElementById("allRankTab").classList.toggle("active",rankingMode === "all");
-  document.getElementById("topRankTab").classList.toggle("active",rankingMode === "top");
-}
+        <!-- 후보 무대 리스트 -->
+        <main class="px-5 flex-1">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-gray-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-music text-purple-400 text-xs"></i>
+                    <span>후보 무대 라인업</span>
+                </h2>
+                <span id="stage-count-label" class="text-xs text-gray-500">총 0팀</span>
+            </div>
 
-function render() {
-  const me = getMe();
+            <!-- 로딩 스켈레톤 -->
+            <div id="loading-state" class="space-y-3 py-4">
+                <div class="h-28 bg-darkcard rounded-2xl animate-pulse border border-darkborder"></div>
+                <div class="h-28 bg-darkcard rounded-2xl animate-pulse border border-darkborder"></div>
+                <div class="h-28 bg-darkcard rounded-2xl animate-pulse border border-darkborder"></div>
+            </div>
 
-  const noticeBar = document.getElementById("topNoticeBar");
-  const noticeText = document.getElementById("topNoticeText");
+            <!-- 무대 카드 컨테이너 -->
+            <div id="stages-list" class="space-y-3.5 hidden"></div>
+        </main>
 
-  if (state.notice && state.notice.trim()) {
-    noticeBar.style.display = "flex";
-    noticeText.textContent = state.notice;
-  } else {
-    noticeBar.style.display = "none";
-  }
-
-  if (me) {
-    document.getElementById("userLabel").textContent = me.name;
-    document.getElementById("profilePoints").style.display = "inline";
-    document.getElementById("profilePoints").textContent = Number(me.points || 0).toLocaleString() + " P";
-    document.getElementById("authBtn").style.display = "none";
-    document.getElementById("logoutBtn").style.display = "inline-block";
-    document.getElementById("myPoints").textContent = Number(me.points || 0).toLocaleString() + " P";
-    document.getElementById("myVote").textContent = state.bets.filter(b => b.userId === currentUser).length + "회";
-  } else {
-    document.getElementById("userLabel").textContent = "로그인이 필요합니다";
-    document.getElementById("profilePoints").style.display = "none";
-    document.getElementById("authBtn").style.display = "inline-block";
-    document.getElementById("logoutBtn").style.display = "none";
-    document.getElementById("myPoints").textContent = "로그인 필요";
-    document.getElementById("myVote").textContent = "0회";
-  }
-
-  document.getElementById("teamCount").textContent = state.teams.length + "팀";
-
-  const attBar = document.getElementById("attendanceBar");
-  const attBtn = document.getElementById("attendanceBtn");
-  const attInfo = document.getElementById("attendanceInfo");
-  const checked = currentUser && state.attendanceUsers.includes(currentUser);
-
-  if (state.attendanceOpen) {
-    attBar.style.display = "flex";
-    attBtn.disabled = Boolean(checked);
-    attBtn.textContent = checked ? "출석 완료" : "출석체크 (+1,000 P)";
-    attInfo.textContent = checked
-      ? `출석 완료! ${ATTENDANCE_REWARD.toLocaleString()} P가 지급되었습니다. (현재 ${state.attendanceUsers.length}명 출석)`
-      : `운영자가 출석체크를 열었습니다. 로그인 후 눌러 1,000 P를 받으세요! (현재 ${state.attendanceUsers.length}명 출석)`;
-  } else {
-    attBar.style.display = "none";
-  }
-
-  const toggleAttBtn = document.getElementById("toggleAttendanceBtn");
-  const attCountLabel = document.getElementById("attendanceCountLabel");
-
-  if (toggleAttBtn) {
-    toggleAttBtn.textContent = state.attendanceOpen ? "출석체크 마감" : "출석체크 열기 (+1,000 P)";
-    toggleAttBtn.className = state.attendanceOpen ? "secondary" : "";
-  }
-
-  if (attCountLabel) {
-    attCountLabel.textContent = `현재 출석 상태: ${state.attendanceOpen ? "열림" : "닫힘"} (${state.attendanceUsers.length}명 출석)`;
-  }
-
-  const all = state.bets.length;
-  const allPoints = state.bets.reduce((sum,b) => sum + Number(b.amount || 0),0);
-
-  document.getElementById("teams").innerHTML = state.teams.map(t => {
-    const count = totalVotes(t.id);
-    const pct = all ? Math.round(count / all * 100) : 0;
-    const own = currentUser && state.bets.some(b => b.userId === currentUser && b.team === t.id);
-
-    return `
-      <article class="team ${own ? 'selected' : ''}">
-        <div class="team-top">
-          <div>
-            <h3>${esc(t.name)}</h3>
-            <div class="genre">${esc(t.genre || "")}</div>
-          </div>
-          <span class="pill">${own ? "참여 완료" : state.settled ? (state.winner === t.id ? "베오베" : "종료") : "참여 가능"}</span>
+        <!-- 하단 고정 내 투표 현황 바 -->
+        <div id="bottom-status-bar" class="fixed bottom-0 w-full max-w-[480px] bg-darkcard/95 backdrop-blur-md border-t border-darkborder px-5 py-3 z-20 flex items-center justify-between">
+            <div id="bottom-user-info" class="text-xs text-gray-300 truncate pr-2">
+                로그인 후 소중한 한 표를 행사하세요!
+            </div>
+            <button id="bottom-action-btn" onclick="openAuthModal()" class="shrink-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-lg transition">
+                로그인하기
+            </button>
         </div>
-        <div class="bar"><i style="width:${pct}%"></i></div>
-        <div class="percent">
-          <span>${count}표 · ${totalStake(t.id).toLocaleString()} P</span>
-          <b>${pct}%</b>
+
+        <!-- 토스트 알림 (alert 대체) -->
+        <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[420px] pointer-events-none flex flex-col gap-2"></div>
+
+        <!-- ========================================== -->
+        <!-- 모달 1: 사용자 로그인 / 회원가입 모달 -->
+        <!-- ========================================== -->
+        <div id="auth-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
+            <div class="w-full max-w-[480px] bg-darkcard border-t sm:border border-darkborder rounded-t-3xl sm:rounded-3xl p-6 animate-slide-up shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">관객 인증 및 간편 로그인</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">최초 입력 시 자동 가입되며, 동일 정보로 재로그인됩니다.</p>
+                    </div>
+                    <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-darkbg text-gray-400 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- 입력 규칙 안내 박스 -->
+                <div class="bg-purple-950/30 border border-purple-500/25 rounded-xl p-3 mb-4 text-xs text-purple-200 space-y-1">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-purple-400"></i>
+                        <span>이름: <strong>정확히 3글자</strong> (예: 김민수, 홍길동)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-purple-400"></i>
+                        <span>비밀번호: <strong>숫자 4자리</strong> (예: 1234)</span>
+                    </div>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">이름 (정확히 3글자)</label>
+                        <div class="relative">
+                            <input type="text" id="auth-name" maxlength="3" placeholder="예: 김민수" autocomplete="off"
+                                class="w-full bg-darkbg border border-darkborder focus:border-purple-500 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 outline-none transition">
+                            <span id="name-char-counter" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-gray-500">0/3</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 mb-1.5">비밀번호 (숫자 4개)</label>
+                        <div class="relative">
+                            <input type="password" id="auth-pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="숫자 4자리 입력" autocomplete="off"
+                                class="w-full bg-darkbg border border-darkborder focus:border-purple-500 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 outline-none tracking-widest transition">
+                            <span id="pin-char-counter" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-gray-500">0/4</span>
+                        </div>
+                    </div>
+
+                    <div id="auth-error-msg" class="hidden text-xs text-rose-400 bg-rose-950/40 border border-rose-500/30 rounded-lg px-3 py-2 font-medium"></div>
+
+                    <button type="submit" id="auth-submit-btn" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3.5 rounded-xl purple-glow-strong transition text-sm">
+                        시작하기 (로그인 / 자동가입)
+                    </button>
+                </form>
+            </div>
         </div>
-        <button class="secondary small" ${own || state.settled ? "disabled" : ""} onclick="selectTeam(${t.id})">
-          ${own ? "이미 참여함" : "이 팀 선택"}
-        </button>
-        ${adminAuthed ? `
-          <div class="team-actions">
-            <button class="secondary small" onclick="editTeam(${t.id})">팀 수정</button>
-            <button class="danger small" onclick="deleteTeam(${t.id})">팀 삭제</button>
-          </div>
-        ` : ""}
-      </article>
-    `;
-  }).join("");
-
-  const opts = state.teams.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
-  document.getElementById("teamSelect").innerHTML = opts;
-  document.getElementById("winnerSelect").innerHTML = opts;
-
-  document.getElementById("resultsSummary").textContent = `총 ${all}표 · ${allPoints.toLocaleString()} P`;
-
-  document.getElementById("results").innerHTML = state.teams.map(t => {
-    const votes = totalVotes(t.id);
-    const stake = totalStake(t.id);
-    const votePct = all ? Math.round(votes / all * 100) : 0;
-    const pointPct = allPoints ? Math.round(stake / allPoints * 100) : 0;
-
-    return `
-      <div class="res-item">
-        <div class="res-title"><b>${esc(t.name)}</b></div>
-        <div class="res-sub"><span>투표 비율 · ${votes}표</span><b>${votePct}%</b></div>
-        <div class="bar"><i style="width:${votePct}%"></i></div>
-        <div class="res-sub"><span>포인트 비율 · ${stake.toLocaleString()} P</span><b style="color:var(--green)">${pointPct}%</b></div>
-        <div class="bar pt"><i style="width:${pointPct}%"></i></div>
-      </div>
-    `;
-  }).join("") + (state.settled
-    ? `<p class="hint">최종 베오베: <b>${esc(state.teams.find(t => t.id === state.winner)?.name || "")}</b></p>`
-    : "");
-
-  renderRanking();
-  document.getElementById("betBox").style.opacity = state.settled ? ".55" : "1";
-}
-
-function msg(id,s) {
-  document.getElementById(id).textContent = s;
-}
-
-window.switchRanking = function(mode) {
-  rankingMode = mode;
-  renderRanking();
-};
-
-window.updateNotice = async function() {
-  const text = document.getElementById("adminNoticeInput").value.trim();
-  if (!text) return msg("adminMessage","공지사항 내용을 입력하세요.");
-  state.notice = text;
-  render();
-  await saveState();
-  msg("adminMessage","상단 공지사항을 등록했습니다.");
-};
-
-window.clearNotice = async function() {
-  state.notice = "";
-  document.getElementById("adminNoticeInput").value = "";
-  render();
-  await saveState();
-  msg("adminMessage","상단 공지사항을 내렸습니다.");
-};
-
-window.openAuthModal = function(mode = "login") {
-  document.getElementById("authModal").classList.add("open");
-  document.getElementById("authName").value = "";
-  document.getElementById("authPass").value = "";
-  document.getElementById("authError").textContent = "";
-  switchAuthTab(mode);
-};
-
-window.closeAuthModal = function() {
-  document.getElementById("authModal").classList.remove("open");
-};
-
-window.switchAuthTab = function(mode) {
-  authMode = mode;
-  document.getElementById("tabLogin").classList.toggle("active",mode === "login");
-  document.getElementById("tabSignup").classList.toggle("active",mode === "signup");
-  document.getElementById("authSubmitBtn").textContent = mode === "login" ? "로그인" : "회원가입";
-  document.getElementById("authNotice").style.display = mode === "signup" ? "block" : "none";
-  document.getElementById("authName").placeholder = mode === "signup"
-    ? "본인 이름 (최대 3글자)"
-    : "본인 이름 (아이디)";
-  document.getElementById("authName").setAttribute("maxlength",mode === "signup" ? "3" : "16");
-  document.getElementById("authPass").placeholder = mode === "signup" ? "숫자 4자리 비밀번호 설정" : "숫자 4자리 비밀번호";
-  document.getElementById("authPass").setAttribute("maxlength","4");
-  document.getElementById("authPass").setAttribute("inputmode","numeric");
-  document.getElementById("authError").textContent = "";
-};
-
-window.submitAuth = async function() {
-  const name = document.getElementById("authName").value.trim();
-  const pass = document.getElementById("authPass").value.trim();
-  const errEl = document.getElementById("authError");
-
-  if (!name || !pass) {
-    errEl.textContent = "본인 이름과 비밀번호를 모두 입력하세요.";
-    return;
-  }
-
-  if (authMode === "signup" && Array.from(name).length > 3) {
-    errEl.textContent = "이름은 최대 3글자까지만 설정할 수 있습니다.";
-    return;
-  }
-
-  if (!/^\d{4}$/.test(pass)) {
-    errEl.textContent = "비밀번호는 숫자 4자리로 입력해야 합니다.";
-    return;
-  }
-
-  if (authMode === "signup") {
-    if (state.users[name]) {
-      errEl.textContent = "이미 등록된 이름입니다. 동명이인일 경우 이름 뒤에 학번/숫자를 붙여주세요.";
-      return;
-    }
-
-    state.users[name] = {name,password:pass,points:1000};
-    currentUser = name;
-    localStorage.setItem(SESSION_KEY,currentUser);
-    closeAuthModal();
-    render();
-    await saveState();
-  } else {
-    const user = state.users[name];
-
-    if (!user) {
-      errEl.textContent = "존재하지 않는 이름입니다. 회원가입을 먼저 진행하세요.";
-      return;
-    }
-
-    if (user.password !== pass) {
-      errEl.textContent = "비밀번호가 일치하지 않습니다.";
-      return;
-    }
-
-    currentUser = name;
-    localStorage.setItem(SESSION_KEY,currentUser);
-    closeAuthModal();
-    render();
-  }
-};
-
-window.logout = function() {
-  currentUser = null;
-  localStorage.removeItem(SESSION_KEY);
-  render();
-};
-
-window.toggleAttendance = async function() {
-  state.attendanceOpen = !state.attendanceOpen;
-  render();
-  await saveState();
-  msg("adminMessage",state.attendanceOpen
-    ? "출석체크를 열었습니다. 학생들이 1회씩 1,000 P를 받을 수 있습니다."
-    : "출석체크를 마감했습니다.");
-};
-
-window.claimAttendance = async function() {
-  const me = getMe();
-
-  if (!me) {
-    openAuthModal("login");
-    return;
-  }
-
-  if (!state.attendanceOpen) return alert("현재 출석체크가 열려 있지 않습니다.");
-  if (state.attendanceUsers.includes(currentUser)) return alert("이미 이번 출석체크에 참여했습니다.");
-
-  me.points += ATTENDANCE_REWARD;
-  state.attendanceUsers.push(currentUser);
-  render();
-  await saveState();
-  alert(`출석체크 완료! ${ATTENDANCE_REWARD.toLocaleString()} P가 지급되었습니다.`);
-};
-
-window.selectTeam = function(id) {
-  if (!getMe()) {
-    openAuthModal("login");
-    return;
-  }
-
-  document.getElementById("teamSelect").value = id;
-  document.getElementById("stake").focus();
-};
-
-window.placeBet = async function() {
-  const me = getMe();
-
-  if (!me) {
-    openAuthModal("login");
-    return;
-  }
-
-  if (state.settled) return msg("betMessage","이미 결과가 발표됐습니다.");
-
-  const id = Number(document.getElementById("teamSelect").value);
-  const amount = Math.floor(Number(document.getElementById("stake").value));
-
-  if (!state.teams.some(t => t.id === id)) return msg("betMessage","팀을 선택하세요.");
-  if (state.bets.some(b => b.userId === currentUser && b.team === id)) return msg("betMessage","이 팀에는 이미 참여했습니다.");
-  if (!Number.isFinite(amount) || amount < 1) return msg("betMessage","1P 이상 입력하세요.");
-  if (amount > me.points) return msg("betMessage","보유 포인트보다 많이 걸 수 없습니다.");
-
-  me.points -= amount;
-  state.bets.push({userId:currentUser,userName:me.name,team:id,amount});
-  render();
-  await saveState();
-  msg("betMessage","참여가 완료됐고 실시간으로 반영됐습니다.");
-};
-
-window.toggleAdmin = function() {
-  const panel = document.getElementById("admin");
-
-  if (panel.classList.contains("open")) {
-    panel.classList.remove("open");
-    adminAuthed = false;
-    render();
-    return;
-  }
-
-  if (!adminAuthed) {
-    const pw = prompt("운영자 비밀번호를 입력하세요.");
-    if (pw === null) return;
-
-    if (pw !== ADMIN_PASS) {
-      alert("비밀번호가 올바르지 않습니다.");
-      return;
-    }
-
-    adminAuthed = true;
-  }
-
-  document.getElementById("adminNoticeInput").value = state.notice || "";
-  panel.classList.add("open");
-  render();
-};
-
-window.addTeam = async function() {
-  const n = document.getElementById("adminTeamName").value.trim();
-  const genre = document.getElementById("adminGenre").value.trim();
-
-  if (!n) return msg("adminMessage","팀 이름을 입력하세요.");
-
-  state.teams.push({
-    id:Date.now(),
-    name:n,
-    genre
-  });
-
-  document.getElementById("adminTeamName").value = "";
-  document.getElementById("adminGenre").value = "";
-  render();
-  await saveState();
-  msg("adminMessage","팀을 추가했습니다.");
-};
-
-window.editTeam = async function(id) {
-  if (!adminAuthed) return alert("운영자 인증이 필요합니다.");
-
-  const team = state.teams.find(t => t.id === id);
-  if (!team) return;
-
-  const newName = prompt("변경할 팀 이름을 입력하세요.",team.name);
-  if (newName === null) return;
-
-  if (!newName.trim()) return alert("팀 이름을 입력해야 합니다.");
-
-  const newGenre = prompt("변경할 장르를 입력하세요.",team.genre || "");
-  if (newGenre === null) return;
-
-  team.name = newName.trim();
-  team.genre = newGenre.trim();
-
-  render();
-  await saveState();
-  msg("adminMessage","팀 정보를 수정했습니다.");
-};
-
-window.deleteTeam = async function(id) {
-  if (!adminAuthed) return alert("운영자 인증이 필요합니다.");
-
-  const team = state.teams.find(t => t.id === id);
-  if (!team) return;
-
-  if (!confirm(`'${team.name}' 팀을 삭제할까요?\n해당 팀에 걸린 포인트는 참여자에게 반환됩니다.`)) return;
-
-  const deletedBets = state.bets.filter(b => b.team === id);
-
-  deletedBets.forEach(b => {
-    if (state.users[b.userId]) {
-      state.users[b.userId].points += Number(b.amount || 0);
-    }
-  });
-
-  state.bets = state.bets.filter(b => b.team !== id);
-  state.teams = state.teams.filter(t => t.id !== id);
-
-  if (state.winner === id) {
-    state.winner = null;
-    state.settled = false;
-  }
-
-  render();
-  await saveState();
-  msg("adminMessage",`'${team.name}' 팀을 삭제했습니다. 삭제된 팀의 배팅 포인트는 반환했습니다.`);
-};
-
-window.settle = async function() {
-  if (state.settled) {
-    return msg("adminMessage","이미 정산이 끝났습니다.");
-  }
-
-  if (!state.bets.length) {
-    return msg("adminMessage","참여 기록이 없습니다.");
-  }
-
-  const winner = Number(document.getElementById("winnerSelect").value);
-  const winningBets = state.bets.filter(b => b.team === winner);
-
-  if (!winningBets.length) {
-    return msg("adminMessage","해당 팀에 배팅한 사람이 없어 정산할 수 없습니다.");
-  }
-
-  const totalPool = state.bets.reduce(
-    (sum,b) => sum + Number(b.amount || 0),0
-  );
-
-  const winningPool = winningBets.reduce(
-    (sum,b) => sum + Number(b.amount || 0),0
-  );
-
-  if (winningPool <= 0) {
-    return msg("adminMessage","우승팀의 배팅 금액이 올바르지 않습니다.");
-  }
-
-  const shares = winningBets.map((b,index) => {
-    const exact = totalPool * Number(b.amount || 0) / winningPool;
-    const payout = Math.floor(exact);
-
-    return {
-      bet:b,
-      index,
-      payout,
-      remainder:exact-payout
-    };
-  });
-
-  let remainingPoints = totalPool - shares.reduce(
-    (sum,s) => sum + s.payout,0
-  );
-
-  const remainderOrder = [...shares].sort(
-    (a,b) => b.remainder-a.remainder || a.index-b.index
-  );
-
-  for (let i=0; i<remainingPoints; i++) {
-    remainderOrder[i].payout += 1;
-  }
-
-  shares.forEach(s => {
-    const user = state.users[s.bet.userId];
-
-    if (user) {
-      user.points = Number(user.points || 0) + s.payout;
-    }
-  });
-
-  state.settled = true;
-  state.winner = winner;
-
-  render();
-  await saveState();
-
-  const winnerName =
-    state.teams.find(t => t.id === winner)?.name || "우승팀";
-
-  msg(
-    "adminMessage",
-    `${winnerName} 정산 완료! 전체 배팅 포인트 ${totalPool.toLocaleString()} P를 우승팀 배팅 비율에 따라 ${winningBets.length}명에게 분배했습니다.`
-  );
-};
-
-window.resetRound = async function() {
-  if (!confirm("현재 누적 포인트는 유지하고, 이번 라운드 투표 및 출석 기록만 초기화할까요?")) return;
-
-  state.bets = [];
-  state.settled = false;
-  state.winner = null;
-  state.attendanceOpen = false;
-  state.attendanceUsers = [];
-
-  render();
-  await saveState();
-  msg("adminMessage","투표 및 출석 기록을 초기화했습니다. (누적 포인트는 유지됩니다)");
-};
-
-window.resetAll = async function() {
-  if (!confirm("주의: 모든 사용자의 누적 포인트까지 1,000 P로 초기화할까요?")) return;
-
-  const resetUsers = {};
-
-  Object.keys(state.users).forEach(uid => {
-    resetUsers[uid] = {...state.users[uid],points:1000};
-  });
-
-  state = {
-    teams:initialTeams,
-    bets:[],
-    settled:false,
-    winner:null,
-    users:resetUsers,
-    attendanceOpen:false,
-    attendanceUsers:[],
-    notice:""
-  };
-
-  render();
-  await saveState();
-  msg("adminMessage","모든 데이터와 포인트를 초기 상태로 리셋했습니다.");
-};
-
-async function init() {
-  const snap = await getDoc(roomRef);
-
-  if (!snap.exists()) {
-    await saveState();
-  }
-
-  onSnapshot(roomRef,(docSnap) => {
-    if (docSnap.exists()) {
-      const d = docSnap.data();
-
-      state.teams = Array.isArray(d.teams)
-        ? d.teams.map(t => ({id:t.id,name:t.name,genre:t.genre || ""}))
-        : initialTeams;
-
-      state.bets = d.bets || [];
-      state.settled = Boolean(d.settled);
-      state.winner = d.winner ?? null;
-      state.users = d.users || {};
-      state.attendanceOpen = Boolean(d.attendanceOpen);
-      state.attendanceUsers = Array.isArray(d.attendanceUsers) ? d.attendanceUsers : [];
-      state.notice = d.notice || "";
-    }
-
-    if (currentUser && !state.users[currentUser]) {
-      currentUser = null;
-      localStorage.removeItem(SESSION_KEY);
-    }
-
-    render();
-  });
-}
-
-init();
-</script>
+
+        <!-- ========================================== -->
+        <!-- 모달 2: 관리자 비밀번호 확인 게이트 -->
+        <!-- ========================================== -->
+        <div id="admin-gate-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
+            <div class="w-full max-w-[480px] bg-darkcard border-t sm:border border-darkborder rounded-t-3xl sm:rounded-3xl p-6 animate-slide-up shadow-2xl">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-purple-600/20 text-purple-400 flex items-center justify-center">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-white">관리자 인증</h3>
+                            <p class="text-[11px] text-gray-400">운영진 전용 PIN 번호를 입력하세요.</p>
+                        </div>
+                    </div>
+                    <button onclick="closeAdminGate()" class="w-8 h-8 rounded-full bg-darkbg text-gray-400 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" placeholder="관리자 PIN 입력 (초기값: 1234)"
+                            class="w-full bg-darkbg border border-darkborder focus:border-purple-500 rounded-xl px-4 py-3 text-center text-base tracking-[0.3em] text-white placeholder-gray-600 placeholder:tracking-normal placeholder:text-xs outline-none">
+                        <p class="text-[11px] text-gray-500 mt-2 text-center">※ 초기 테스트 비밀번호는 <span class="text-purple-400 font-bold">1234</span> 입니다.</p>
+                    </div>
+                    <div id="admin-gate-error" class="hidden text-xs text-rose-400 text-center font-medium">비밀번호가 일치하지 않습니다.</div>
+                    <button type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-xl transition text-sm">
+                        관리자 대시보드 열기
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 모달 3: 관리자 대시보드 (전체 화면 오버레이) -->
+        <!-- ========================================== -->
+        <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-darkbg flex justify-center overflow-y-auto animate-fade-in">
+            <div class="w-full max-w-[480px] min-h-screen bg-darkbg border-x border-darkborder flex flex-col pb-12">
+                <!-- 관리자 헤더 -->
+                <div class="sticky top-0 z-20 bg-darkcard border-b border-darkborder px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-purple-400"></i>
+                        <h2 class="text-base font-extrabold text-white">관리자 제어 센터</h2>
+                    </div>
+                    <button onclick="closeAdminDashboard()" class="text-xs font-bold bg-darkbg hover:bg-darkborder text-gray-300 px-3 py-1.5 rounded-lg border border-darkborder">
+                        닫기 <i class="fa-solid fa-xmark ml-1"></i>
+                    </button>
+                </div>
+
+                <div class="p-5 space-y-6">
+                    <!-- 1. 실시간 투표 결과 공개 / 가리기 제어 -->
+                    <div class="bg-darkcard border border-purple-500/40 rounded-2xl p-4 purple-glow">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] font-bold text-purple-400 uppercase tracking-wider">VISIBILITY CONTROL</span>
+                                <h3 class="text-sm font-bold text-white mt-0.5">투표 현황 공개 설정</h3>
+                                <p id="admin-vis-desc" class="text-xs text-gray-400 mt-1">현재 모든 관객에게 실시간 득표수가 공개됩니다.</p>
+                            </div>
+                            <button id="toggle-visibility-btn" onclick="toggleVoteVisibility()" class="shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-lg">
+                                <i class="fa-solid fa-eye"></i>
+                                <span>공개중</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. 관리자 전용 실시간 상세 집계표 (가리기 상태여도 항상 보임) -->
+                    <div class="bg-darkcard border border-darkborder rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-simple text-purple-400"></i>
+                                <span>실시간 상세 득표 현황 (관리자용)</span>
+                            </h3>
+                            <span id="admin-total-votes" class="text-xs font-bold text-purple-300 bg-purple-950/60 px-2.5 py-0.5 rounded-full">총 0표</span>
+                        </div>
+                        <div id="admin-live-stats" class="space-y-2.5">
+                            <!-- 동적 렌더링 -->
+                        </div>
+                    </div>
+
+                    <!-- 3. 새 후보 무대 추가 -->
+                    <div class="bg-darkcard border border-darkborder rounded-2xl p-4">
+                        <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus-circle text-purple-400"></i>
+                            <span>새 후보 무대 추가</span>
+                        </h3>
+                        <form onsubmit="handleAddStage(event)" class="space-y-3">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] text-gray-400 mb-1">팀 / 아티스트명 *</label>
+                                    <input type="text" id="new-stage-team" required placeholder="예: 4팀"
+                                        class="w-full bg-darkbg border border-darkborder focus:border-purple-500 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-400 mb-1">곡 제목 *</label>
+                                    <input type="text" id="new-stage-song" required placeholder="예: 불꽃놀이"
+                                        class="w-full bg-darkbg border border-darkborder focus:border-purple-500 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-gray-400 mb-1">무대 한줄 소개 (선택)</label>
+                                <input type="text" id="new-stage-desc" placeholder="예: 폭발적인 고음과 퍼포먼스 무대"
+                                    class="w-full bg-darkbg border border-darkborder focus:border-purple-500 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                            </div>
+                            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                                후보 무대 등록하기
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 4. 등록된 무대 관리 (삭제) -->
+                    <div class="bg-darkcard border border-darkborder rounded-2xl p-4">
+                        <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-list-check text-purple-400"></i>
+                            <span>후보 무대 목록 관리</span>
+                        </h3>
+                        <div id="admin-stages-manage-list" class="space-y-2">
+                            <!-- 동적 렌더링 -->
+                        </div>
+                    </div>
+
+                    <!-- 5. 참여자 투표 내역 & 데이터 초기화 -->
+                    <div class="bg-darkcard border border-darkborder rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-users text-purple-400"></i>
+                                <span>가입 관객 및 투표 로그</span>
+                            </h3>
+                            <span id="admin-user-count" class="text-xs text-gray-400">0명 참여</span>
+                        </div>
+                        <div id="admin-voters-list" class="max-h-48 overflow-y-auto space-y-1.5 text-xs pr-1">
+                            <!-- 동적 렌더링 -->
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-darkborder flex items-center justify-between">
+                            <span class="text-[11px] text-gray-500">모든 투표 기록 초기화</span>
+                            <button id="reset-votes-btn" onclick="handleResetAllVotes()" class="text-xs font-bold text-rose-400 hover:text-rose-300 bg-rose-950/40 border border-rose-500/30 px-3 py-1.5 rounded-lg transition">
+                                투표수 전체 초기화
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK (Module) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. Firebase 초기화 및 전역 상태 설정
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'best-of-best-concert';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let firebaseUser = null;
+
+        // 애플리케이션 상태
+        const state = {
+            currentUser: null,       // { id, name, pin, votedStageId }
+            stages: [],              // [{ id, team, song, desc, order }]
+            users: [],               // [{ id, name, pin, votedStageId }]
+            showResults: true,       // 관리자가 제어하는 실시간 결과 공개 여부
+            isAdminAuthenticated: false,
+            adminPin: '1234',
+            resetConfirmStep: false
+        };
+
+        // 기본 샘플 무대 데이터 (최초 실행 시 DB가 비어있으면 자동 생성)
+        const DEFAULT_STAGES = [
+            { id: 'stage_1', team: '1팀', song: '라일락 (Lilac)', desc: '산뜻한 봄바람처럼 관객을 사로잡은 감성 보컬 무대', order: 1 },
+            { id: 'stage_2', team: '2팀', song: '흑백논리', desc: '강렬한 비트와 칼군무로 무대를 뒤집어 놓은 퍼포먼스', order: 2 },
+            { id: 'stage_3', team: '3팀', song: '익스플로어 (Explore)', desc: '폭발적인 밴드 사운드와 전율의 하이라이트 무대', order: 3 }
+        ];
+
+        // ==========================================
+        // 2. 토스트 알림 유틸리티 (alert 대체)
+        // ==========================================
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-950/90 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/90 border-rose-500/50 text-rose-200',
+                info: 'bg-purple-950/90 border-purple-500/50 text-purple-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-bell text-purple-400'
+            };
+
+            toast.className = `border backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold animate-fade-in ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        };
+
+        // ==========================================
+        // 3. Firebase 인증 및 실시간 리스너 연결
+        // ==========================================
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                console.warn("Firebase 설정이 감지되지 않았습니다. 인메모리 데모 모드로 동작합니다.");
+                state.stages = [...DEFAULT_STAGES];
+                renderAll();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Rule 3: Auth Before Queries
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+                    firebaseUser = user;
+                    await ensureInitialData();
+                    setupRealtimeListeners();
+                });
+            } catch (err) {
+                console.error("Firebase 초기화 오류:", err);
+                showToast("서버 연결 중 오류가 발생했습니다.", "error");
+            }
+        }
+
+        // 최초 실행 시 기본 무대 및 설정 문서 생성
+        async function ensureInitialData() {
+            if (!firebaseUser) return;
+            try {
+                const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_settings', 'config');
+                const settingsSnap = await getDoc(settingsRef);
+                
+                if (!settingsSnap.exists()) {
+                    await setDoc(settingsRef, {
+                        showResults: true,
+                        adminPin: '1234',
+                        initialized: true
+                    });
+
+                    // 기본 후보 무대 3개 등록
+                    for (const stage of DEFAULT_STAGES) {
+                        const stageRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_stages', stage.id);
+                        await setDoc(stageRef, stage);
+                    }
+                }
+            } catch (e) {
+                console.error("초기 데이터 확인 오류:", e);
+            }
+        }
+
+        // 실시간 데이터 구독 (Rule 1 & Rule 2 준수)
+        function setupRealtimeListeners() {
+            if (!firebaseUser) return;
+
+            // 1) 공개 설정 리스너 (투표 결과 공개/가리기)
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_settings', 'config');
+            onSnapshot(settingsRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    state.showResults = data.showResults !== undefined ? data.showResults : true;
+                    if (data.adminPin) state.adminPin = data.adminPin;
+                    renderAll();
+                }
+            }, (error) => {
+                console.error("설정 리스너 오류:", error);
+            });
+
+            // 2) 후보 무대 목록 리스너
+            const stagesCol = collection(db, 'artifacts', appId, 'public', 'data', 'concert_stages');
+            onSnapshot(stagesCol, (snapshot) => {
+                const list = [];
+                snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+                // JS 메모리에서 정렬 (Rule 2 준수)
+                list.sort((a, b) => (a.order || 999) - (b.order || 999));
+                state.stages = list;
+                document.getElementById('loading-state').classList.add('hidden');
+                document.getElementById('stages-list').classList.remove('hidden');
+                renderAll();
+            }, (error) => {
+                console.error("무대 리스너 오류:", error);
+            });
+
+            // 3) 관객 회원 및 투표 내역 리스너
+            const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'concert_voters');
+            onSnapshot(usersCol, (snapshot) => {
+                const userList = [];
+                snapshot.forEach(d => userList.push({ id: d.id, ...d.data() }));
+                state.users = userList;
+
+                // 현재 로그인된 사용자 정보 동기화
+                if (state.currentUser) {
+                    const updatedMe = userList.find(u => u.id === state.currentUser.id);
+                    if (updatedMe) {
+                        state.currentUser = updatedMe;
+                    }
+                }
+                renderAll();
+            }, (error) => {
+                console.error("투표자 리스너 오류:", error);
+            });
+        }
+
+        // ==========================================
+        // 4. 엄격한 3글자 이름 + 4자리 숫자 비밀번호 로그인/가입
+        // ==========================================
+        const authNameInput = document.getElementById('auth-name');
+        const authPinInput = document.getElementById('auth-pin');
+
+        authNameInput.addEventListener('input', (e) => {
+            // 공백 제거
+            e.target.value = e.target.value.replace(/\s/g, '');
+            document.getElementById('name-char-counter').textContent = `${e.target.value.length}/3`;
+        });
+
+        authPinInput.addEventListener('input', (e) => {
+            // 숫자만 허용
+            e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 4);
+            document.getElementById('pin-char-counter').textContent = `${e.target.value.length}/4`;
+        });
+
+        window.openAuthModal = function() {
+            document.getElementById('auth-error-msg').classList.add('hidden');
+            document.getElementById('auth-modal').classList.remove('hidden');
+            setTimeout(() => authNameInput.focus(), 100);
+        };
+
+        window.closeAuthModal = function() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        };
+
+        window.handleAuthSubmit = async function(e) {
+            e.preventDefault();
+            const name = authNameInput.value.trim();
+            const pin = authPinInput.value.trim();
+            const errorBox = document.getElementById('auth-error-msg');
+            const submitBtn = document.getElementById('auth-submit-btn');
+
+            // 엄격한 유효성 검사: 이름 정확히 3글자, 비밀번호 정확히 숫자 4개
+            if (name.length !== 3) {
+                errorBox.textContent = "이름은 공백 없이 정확히 3글자로 입력해주세요. (현재 " + name.length + "글자)";
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            if (!/^\d{4}$/.test(pin)) {
+                errorBox.textContent = "비밀번호는 숫자 4자리로만 입력해야 합니다.";
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = "확인 중...";
+
+            try {
+                // 고유 키 생성 (이름_비밀번호 조합 또는 이름 기반 조회)
+                // 동명이인 방지를 위해 이름+비밀번호 조합을 ID로 사용하되, 동일 이름+다른 비번 체크
+                const existingSameName = state.users.find(u => u.name === name);
+                
+                if (existingSameName) {
+                    // 이미 가입된 이름인 경우 비밀번호 일치 확인
+                    if (existingSameName.pin === pin) {
+                        state.currentUser = existingSameName;
+                        showToast(`${name}님, 다시 오신 것을 환영합니다!`, "success");
+                        closeAuthModal();
+                        renderAll();
+                    } else {
+                        errorBox.textContent = "이미 등록된 이름입니다. 비밀번호 4자리가 일치하지 않습니다.";
+                        errorBox.classList.remove('hidden');
+                    }
+                } else {
+                    // 신규 자동 가입 처리
+                    const newUserId = `voter_${name}_${pin}_${Date.now()}`;
+                    const newUserData = {
+                        name: name,
+                        pin: pin,
+                        votedStageId: null,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    if (db && firebaseUser) {
+                        const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_voters', newUserId);
+                        await setDoc(userRef, newUserData);
+                    } else {
+                        state.users.push({ id: newUserId, ...newUserData });
+                    }
+
+                    state.currentUser = { id: newUserId, ...newUserData };
+                    showToast(`${name}님 가입 완료! 원하는 무대에 투표해주세요.`, "success");
+                    closeAuthModal();
+                    renderAll();
+                }
+            } catch (err) {
+                console.error("인증 처리 오류:", err);
+                errorBox.textContent = "처리 중 오류가 발생했습니다. 다시 시도해주세요.";
+                errorBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "시작하기 (로그인 / 자동가입)";
+            }
+        };
+
+        window.logoutUser = function() {
+            state.currentUser = null;
+            authNameInput.value = '';
+            authPinInput.value = '';
+            document.getElementById('name-char-counter').textContent = '0/3';
+            document.getElementById('pin-char-counter').textContent = '0/4';
+            showToast("로그아웃 되었습니다.", "info");
+            renderAll();
+        };
+
+        // ==========================================
+        // 5. 실시간 투표 기능
+        // ==========================================
+        window.castVote = async function(stageId) {
+            if (!state.currentUser) {
+                showToast("먼저 3글자 이름과 숫자 4자리로 로그인해주세요!", "info");
+                openAuthModal();
+                return;
+            }
+
+            if (state.currentUser.votedStageId === stageId) {
+                showToast("이미 이 무대에 투표하셨습니다!", "info");
+                return;
+            }
+
+            const targetStage = state.stages.find(s => s.id === stageId);
+            if (!targetStage) return;
+
+            try {
+                if (db && firebaseUser) {
+                    const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_voters', state.currentUser.id);
+                    await updateDoc(userRef, {
+                        votedStageId: stageId,
+                        votedAt: new Date().toISOString()
+                    });
+                } else {
+                    const u = state.users.find(u => u.id === state.currentUser.id);
+                    if (u) u.votedStageId = stageId;
+                    state.currentUser.votedStageId = stageId;
+                    renderAll();
+                }
+                showToast(`'${targetStage.team} - ${targetStage.song}' 무대에 투표 완료!`, "success");
+            } catch (err) {
+                console.error("투표 오류:", err);
+                showToast("투표 반영 중 오류가 발생했습니다.", "error");
+            }
+        };
+
+        // ==========================================
+        // 6. 관리자 모드 기능
+        // ==========================================
+        window.openAdminGate = function() {
+            if (state.isAdminAuthenticated) {
+                openAdminDashboard();
+                return;
+            }
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-gate-error').classList.add('hidden');
+            document.getElementById('admin-gate-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        };
+
+        window.closeAdminGate = function() {
+            document.getElementById('admin-gate-modal').classList.add('hidden');
+        };
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const inputPin = document.getElementById('admin-pin-input').value.trim();
+            if (inputPin === state.adminPin) {
+                state.isAdminAuthenticated = true;
+                closeAdminGate();
+                openAdminDashboard();
+                showToast("관리자 모드로 접속했습니다.", "success");
+            } else {
+                document.getElementById('admin-gate-error').classList.remove('hidden');
+            }
+        };
+
+        window.openAdminDashboard = function() {
+            renderAdminDashboard();
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+        };
+
+        window.closeAdminDashboard = function() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+        };
+
+        // 투표 결과 공개 / 가리기 토글
+        window.toggleVoteVisibility = async function() {
+            const nextState = !state.showResults;
+            try {
+                if (db && firebaseUser) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_settings', 'config');
+                    await setDoc(settingsRef, { showResults: nextState }, { merge: true });
+                } else {
+                    state.showResults = nextState;
+                    renderAll();
+                }
+                showToast(nextState ? "투표 결과가 모든 관객에게 공개됩니다." : "투표 득표수가 관객 화면에서 가려졌습니다.", "info");
+            } catch (err) {
+                console.error("공개 상태 변경 오류:", err);
+                showToast("설정 변경 실패", "error");
+            }
+        };
+
+        // 새 후보 무대 추가
+        window.handleAddStage = async function(e) {
+            e.preventDefault();
+            const team = document.getElementById('new-stage-team').value.trim();
+            const song = document.getElementById('new-stage-song').value.trim();
+            const desc = document.getElementById('new-stage-desc').value.trim();
+
+            if (!team || !song) return;
+
+            const nextOrder = state.stages.length > 0 ? Math.max(...state.stages.map(s => s.order || 0)) + 1 : 1;
+            const newStage = {
+                team,
+                song,
+                desc: desc || 'Best of Best 콘서트 화제의 무대',
+                order: nextOrder
+            };
+
+            try {
+                if (db && firebaseUser) {
+                    const stagesCol = collection(db, 'artifacts', appId, 'public', 'data', 'concert_stages');
+                    await addDoc(stagesCol, newStage);
+                } else {
+                    state.stages.push({ id: 'stage_' + Date.now(), ...newStage });
+                    renderAll();
+                }
+                document.getElementById('new-stage-team').value = '';
+                document.getElementById('new-stage-song').value = '';
+                document.getElementById('new-stage-desc').value = '';
+                showToast("새 후보 무대가 추가되었습니다.", "success");
+            } catch (err) {
+                console.error("무대 추가 오류:", err);
+                showToast("무대 추가 중 오류가 발생했습니다.", "error");
+            }
+        };
+
+        // 후보 무대 삭제
+        window.deleteStage = async function(stageId) {
+            try {
+                if (db && firebaseUser) {
+                    const stageRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_stages', stageId);
+                    await deleteDoc(stageRef);
+                } else {
+                    state.stages = state.stages.filter(s => s.id !== stageId);
+                    renderAll();
+                }
+                showToast("후보 무대가 삭제되었습니다.", "info");
+            } catch (err) {
+                console.error("무대 삭제 오류:", err);
+                showToast("삭제 중 오류가 발생했습니다.", "error");
+            }
+        };
+
+        // 전체 투표수 초기화 (2단계 버튼 확인 방식 - confirm() 미사용)
+        window.handleResetAllVotes = async function() {
+            const btn = document.getElementById('reset-votes-btn');
+            if (!state.resetConfirmStep) {
+                state.resetConfirmStep = true;
+                btn.textContent = "정말 초기화할까요? (한번 더 클릭)";
+                btn.classList.add('bg-rose-600', 'text-white');
+                setTimeout(() => {
+                    state.resetConfirmStep = false;
+                    if (btn) {
+                        btn.textContent = "투표수 전체 초기화";
+                        btn.classList.remove('bg-rose-600', 'text-white');
+                    }
+                }, 3500);
+                return;
+            }
+
+            state.resetConfirmStep = false;
+            btn.textContent = "초기화 중...";
+
+            try {
+                if (db && firebaseUser) {
+                    for (const u of state.users) {
+                        if (u.votedStageId) {
+                            const uRef = doc(db, 'artifacts', appId, 'public', 'data', 'concert_voters', u.id);
+                            await updateDoc(uRef, { votedStageId: null });
+                        }
+                    }
+                } else {
+                    state.users.forEach(u => u.votedStageId = null);
+                    if (state.currentUser) state.currentUser.votedStageId = null;
+                    renderAll();
+                }
+                showToast("모든 투표 기록이 초기화되었습니다.", "success");
+            } catch (err) {
+                console.error("초기화 오류:", err);
+                showToast("초기화 중 오류가 발생했습니다.", "error");
+            } finally {
+                btn.textContent = "투표수 전체 초기화";
+                btn.classList.remove('bg-rose-600', 'text-white');
+            }
+        };
+
+        // ==========================================
+        // 7. UI 렌더링 로직
+        // ==========================================
+        function getVoteCounts() {
+            const counts = {};
+            state.stages.forEach(s => counts[s.id] = 0);
+            let total = 0;
+
+            state.users.forEach(u => {
+                if (u.votedStageId && counts[u.votedStageId] !== undefined) {
+                    counts[u.votedStageId]++;
+                    total++;
+                }
+            });
+            return { counts, total };
+        }
+
+        function renderAll() {
+            const { counts, total } = getVoteCounts();
+
+            // 1) 상단 유저 뱃지 & 하단 상태바 업데이트
+            const badgeArea = document.getElementById('user-badge-area');
+            const bottomUserInfo = document.getElementById('bottom-user-info');
+            const bottomActionBtn = document.getElementById('bottom-action-btn');
+
+            if (state.currentUser) {
+                badgeArea.innerHTML = `
+                    <div class="flex items-center gap-1.5 bg-purple-950/60 border border-purple-500/40 px-2.5 py-1 rounded-full">
+                        <span class="text-xs font-bold text-purple-200">${escapeHtml(state.currentUser.name)}님</span>
+                        <button onclick="logoutUser()" class="text-[10px] text-gray-400 hover:text-white ml-1" title="로그아웃">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                `;
+
+                const myStage = state.stages.find(s => s.id === state.currentUser.votedStageId);
+                if (myStage) {
+                    bottomUserInfo.innerHTML = `<span class="text-purple-400 font-bold">${escapeHtml(state.currentUser.name)}</span>님 투표완료: <strong class="text-white">${escapeHtml(myStage.team)} - ${escapeHtml(myStage.song)}</strong>`;
+                    bottomActionBtn.textContent = "로그아웃";
+                    bottomActionBtn.onclick = logoutUser;
+                    bottomActionBtn.className = "shrink-0 bg-darkbg border border-darkborder text-gray-300 text-xs font-semibold px-3.5 py-2 rounded-xl transition";
+                } else {
+                    bottomUserInfo.innerHTML = `<span class="text-purple-400 font-bold">${escapeHtml(state.currentUser.name)}</span>님, 다시 보고 싶은 무대를 선택하세요!`;
+                    bottomActionBtn.textContent = "투표 대기중";
+                    bottomActionBtn.onclick = () => window.scrollTo({ top: 200, behavior: 'smooth' });
+                    bottomActionBtn.className = "shrink-0 bg-purple-600/30 border border-purple-500/40 text-purple-200 text-xs font-bold px-3.5 py-2 rounded-xl";
+                }
+            } else {
+                badgeArea.innerHTML = `
+                    <button onclick="openAuthModal()" class="text-xs font-semibold bg-darkcard hover:bg-darkborder text-gray-200 border border-darkborder px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-user text-purple-400 text-[11px]"></i>
+                        <span>로그인 / 가입</span>
+                    </button>
+                `;
+                bottomUserInfo.textContent = "3글자 이름 + 숫자 4자리로 간편 투표하세요!";
+                bottomActionBtn.textContent = "로그인하기";
+                bottomActionBtn.onclick = openAuthModal;
+                bottomActionBtn.className = "shrink-0 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-lg transition";
+            }
+
+            // 2) 총 투표수 & 공개 상태 배너 업데이트
+            const totalDisplay = document.getElementById('total-votes-display');
+            const visBadge = document.getElementById('visibility-status-badge');
+            const hiddenBanner = document.getElementById('hidden-notice-banner');
+
+            if (state.showResults) {
+                totalDisplay.innerHTML = `<span>${total.toLocaleString()}</span><span class="text-xs font-medium text-purple-400">표</span>`;
+                visBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span class="text-emerald-400">실시간 공개중</span>`;
+                hiddenBanner.classList.add('hidden');
+            } else {
+                totalDisplay.innerHTML = `<span class="text-base text-purple-300">집계 비공개</span>`;
+                visBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-amber-400">집계중 (가림)</span>`;
+                hiddenBanner.classList.remove('hidden');
+            }
+
+            // 3) 후보 무대 카드 렌더링
+            document.getElementById('stage-count-label').textContent = `총 ${state.stages.length}팀`;
+            const stagesContainer = document.getElementById('stages-list');
+
+            if (state.stages.length === 0) {
+                stagesContainer.innerHTML = `
+                    <div class="bg-darkcard border border-darkborder rounded-2xl p-8 text-center text-xs text-gray-500">
+                        등록된 후보 무대가 없습니다. 관리자 페이지에서 무대를 추가해주세요.
+                    </div>
+                `;
+            } else {
+                // 1위 찾기 (공개 모드일 때 왕관 표시용)
+                const maxVotes = Math.max(...Object.values(counts), 0);
+
+                stagesContainer.innerHTML = state.stages.map((stage, idx) => {
+                    const voteCount = counts[stage.id] || 0;
+                    const percentage = total > 0 ? Math.round((voteCount / total) * 100) : 0;
+                    const isMyVote = state.currentUser && state.currentUser.votedStageId === stage.id;
+                    const isFirstPlace = state.showResults && maxVotes > 0 && voteCount === maxVotes;
+
+                    return `
+                        <div class="bg-darkcard border ${isMyVote ? 'border-purple-500 purple-glow' : 'border-darkborder'} rounded-2xl p-4 transition-all relative overflow-hidden">
+                            ${isMyVote ? '<div class="absolute top-0 right-0 bg-purple-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-bl-xl">내 투표</div>' : ''}
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                                            ${escapeHtml(stage.team)}
+                                        </span>
+                                        ${isFirstPlace ? '<span class="text-[11px] font-bold text-amber-400 flex items-center gap-1"><i class="fa-solid fa-crown"></i> 1위</span>' : ''}
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-white truncate">${escapeHtml(stage.song)}</h3>
+                                    ${stage.desc ? `<p class="text-xs text-gray-400 mt-1 line-clamp-2">${escapeHtml(stage.desc)}</p>` : ''}
+                                </div>
+
+                                <button onclick="castVote('${stage.id}')" 
+                                    class="shrink-0 mt-1 px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                                        isMyVote 
+                                        ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30' 
+                                        : 'bg-darkbg hover:bg-purple-600/20 text-purple-300 border border-purple-500/40'
+                                    }">
+                                    <i class="fa-solid ${isMyVote ? 'fa-check' : 'fa-heart'}"></i>
+                                    <span>${isMyVote ? '투표됨' : '투표하기'}</span>
+                                </button>
+                            </div>
+
+                            <!-- 득표수 및 프로그레스 바 영역 -->
+                            <div class="pt-2 border-t border-darkborder/70">
+                                ${state.showResults ? `
+                                    <div class="flex items-center justify-between text-xs mb-1.5">
+                                        <span class="text-gray-400 font-medium">${voteCount.toLocaleString()}표</span>
+                                        <span class="font-extrabold text-purple-400">${percentage}%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-darkbg rounded-full overflow-hidden">
+                                        <div class="h-full bg-gradient-to-r from-purple-600 via-fuchsia-500 to-indigo-500 rounded-full progress-transition" style="width: ${percentage}%"></div>
+                                    </div>
+                                ` : `
+                                    <div class="flex items-center justify-between text-[11px] text-gray-500 py-0.5">
+                                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-lock text-purple-400/70"></i> 득표수 비공개 중</span>
+                                        <span class="text-purple-400/80 font-semibold">집계 진행중</span>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 4) 관리자 대시보드가 열려있다면 실시간 업데이트
+            if (!document.getElementById('admin-dashboard-modal').classList.contains('hidden')) {
+                renderAdminDashboard();
+            }
+        }
+
+        function renderAdminDashboard() {
+            const { counts, total } = getVoteCounts();
+
+            // 공개 토글 버튼 상태 업데이트
+            const toggleBtn = document.getElementById('toggle-visibility-btn');
+            const visDesc = document.getElementById('admin-vis-desc');
+            if (state.showResults) {
+                toggleBtn.className = "shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg";
+                toggleBtn.innerHTML = `<i class="fa-solid fa-eye"></i><span>공개중 (가리기)</span>`;
+                visDesc.textContent = "현재 모든 관객에게 실시간 득표수가 공개되고 있습니다.";
+            } else {
+                toggleBtn.className = "shrink-0 px-4 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white shadow-lg";
+                toggleBtn.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>가려짐 (공개하기)</span>`;
+                visDesc.textContent = "현재 관객 화면에서 득표수와 퍼센트가 숨겨져 있습니다.";
+            }
+
+            // 관리자용 실시간 상세 집계표
+            document.getElementById('admin-total-votes').textContent = `총 ${total}표`;
+            const statsContainer = document.getElementById('admin-live-stats');
+            statsContainer.innerHTML = state.stages.map(stage => {
+                const c = counts[stage.id] || 0;
+                const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+                return `
+                    <div class="bg-darkbg border border-darkborder rounded-xl p-2.5">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-bold text-gray-200">${escapeHtml(stage.team)} - ${escapeHtml(stage.song)}</span>
+                            <span class="font-extrabold text-purple-400">${c}표 (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-darkcard rounded-full overflow-hidden">
+                            <div class="h-full bg-purple-500 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 후보 무대 관리 목록
+            const manageList = document.getElementById('admin-stages-manage-list');
+            manageList.innerHTML = state.stages.map(stage => `
+                <div class="flex items-center justify-between bg-darkbg border border-darkborder rounded-xl px-3 py-2.5">
+                    <div class="min-w-0 pr-2">
+                        <div class="text-xs font-bold text-white truncate">${escapeHtml(stage.team)} - ${escapeHtml(stage.song)}</div>
+                        <div class="text-[11px] text-gray-500 truncate">${escapeHtml(stage.desc || '')}</div>
+                    </div>
+                    <button onclick="deleteStage('${stage.id}')" class="shrink-0 text-rose-400 hover:text-rose-300 bg-rose-950/40 px-2.5 py-1.5 rounded-lg text-xs font-semibold">
+                        삭제
+                    </button>
+                </div>
+            `).join('');
+
+            // 가입 관객 및 투표 로그
+            document.getElementById('admin-user-count').textContent = `${state.users.length}명 참여`;
+            const votersList = document.getElementById('admin-voters-list');
+            if (state.users.length === 0) {
+                votersList.innerHTML = `<div class="text-center text-gray-500 py-4">아직 가입한 관객이 없습니다.</div>`;
+            } else {
+                votersList.innerHTML = state.users.map(u => {
+                    const votedStage = state.stages.find(s => s.id === u.votedStageId);
+                    return `
+                        <div class="flex items-center justify-between bg-darkbg/80 border border-darkborder/60 rounded-lg px-3 py-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-gray-200">${escapeHtml(u.name)}</span>
+                                <span class="text-[10px] text-gray-500 font-mono">(${escapeHtml(u.pin)})</span>
+                            </div>
+                            <span class="${votedStage ? 'text-purple-400 font-semibold' : 'text-gray-500'}">
+                                ${votedStage ? `${escapeHtml(votedStage.team)} - ${escapeHtml(votedStage.song)}` : '미투표'}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // 앱 시작
+        window.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+        });
+    </script>
 </body>
 </html>
