@@ -211,7 +211,7 @@
         <span class="theme-gradient-text">다시 보고 싶은 무대</span>
       </h1>
       <p class="mt-2 text-xs text-gray-400 leading-relaxed">
-        가장 전율이 넘쳤던 최고의 무대에 투표해주세요! (실명·실번호 인증 1인 1표)
+        가장 전율이 넘쳤던 최고의 무대에 투표해주세요! (Google 계정 1개당 1표)
       </p>
 
       <div id="deadlineHeroCard" class="hidden mt-4 rounded-2xl p-4 border-2 transition-all">
@@ -246,92 +246,34 @@
       </div>
     </section>
 
-    <!-- 아이디(이름) + 비밀번호(전화번호) + SMS 실번호 인증 카드 -->
+    <!-- Google 로그인 카드 -->
     <section id="authSection" class="px-4 mt-2 animate-fade-in">
-      <div class="theme-card p-5">
+      <div class="theme-card p-5 text-center">
         <div class="inline-flex items-center gap-2 mb-1.5">
           <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-light);"></span>
-          <h2 class="text-base font-bold text-white">관객 인증 및 입장</h2>
+          <h2 class="text-base font-bold text-white">Google 계정 인증</h2>
         </div>
-        <p class="text-xs text-gray-400 mb-4 leading-relaxed">
-          <strong class="theme-accent-text">이름(아이디)</strong>과 <strong class="theme-accent-text">전화번호(비밀번호)</strong> 입력 후 문자 인증을 완료해야 입장할 수 있습니다.<br />
-          실제 사용 가능한 번호 1개당 1표만 행사할 수 있습니다.
+        <p class="text-xs text-gray-400 mb-5 leading-relaxed">
+          중복 투표를 방지하기 위해 <strong class="theme-accent-text">Google 계정</strong>으로 로그인해 주세요.<br />
+          계정 1개당 1표만 행사할 수 있습니다.
         </p>
 
-        <!-- 1단계: 아이디(이름) + 비밀번호(전화번호) 입력 및 인증번호 발송 -->
-        <div id="phoneStepInput" class="space-y-3">
-          <div>
-            <label class="block text-xs font-medium text-gray-300 mb-1">아이디 (이름)</label>
-            <input
-              type="text"
-              id="loginNameInput"
-              maxlength="16"
-              placeholder="본인 이름을 입력하세요 (예: 김동석)"
-              onkeydown="if(event.key==='Enter') document.getElementById('loginPhoneInput').focus()"
-              class="w-full px-3.5 py-2.5 theme-sub-box text-sm text-white placeholder-gray-600 focus:outline-none"
-            />
-          </div>
+        <button
+          type="button"
+          id="googleLoginBtn"
+          onclick="handleGoogleLogin()"
+          class="w-full py-3.5 px-4 rounded-xl bg-white text-gray-900 font-bold text-sm shadow-lg hover:bg-gray-100 active:scale-[0.99] transition flex items-center justify-center gap-2.5"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.23 21.3 7.29 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26C.46 8.21 0 10.04 0 12s.46 3.79 1.26 5.39l4.02-3.11z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.29 0 3.23 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
+          </svg>
+          <span>Google 계정으로 계속하기</span>
+        </button>
 
-          <div>
-            <label class="block text-xs font-medium text-gray-300 mb-1">비밀번호 (전화번호)</label>
-            <input
-              type="tel"
-              id="loginPhoneInput"
-              inputmode="numeric"
-              maxlength="13"
-              placeholder="01012345678"
-              oninput="formatPhoneInput(this)"
-              onkeydown="if(event.key==='Enter') sendSmsCode()"
-              class="w-full px-3.5 py-2.5 theme-sub-box text-sm text-white placeholder-gray-600 focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="button"
-            id="sendCodeBtn"
-            onclick="sendSmsCode()"
-            class="w-full py-3 theme-btn-primary text-sm font-bold shadow-lg hover:brightness-110 active:scale-[0.99] transition"
-          >
-            인증번호 발송 (실번호 확인)
-          </button>
-        </div>
-
-        <!-- 2단계: SMS 인증번호 6자리 확인 -->
-        <div id="phoneStepVerify" class="hidden space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <span id="sentPhoneLabel" class="text-gray-300 font-medium"></span>
-            <button type="button" onclick="resetPhoneAuthStep()" class="theme-accent-text underline font-semibold">
-              다시 입력
-            </button>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-gray-300 mb-1">문자로 받은 인증번호 6자리</label>
-            <input
-              type="text"
-              id="smsCodeInput"
-              inputmode="numeric"
-              maxlength="6"
-              placeholder="123456"
-              oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6)"
-              onkeydown="if(event.key==='Enter') verifySmsCode()"
-              class="w-full px-3.5 py-2.5 theme-sub-box text-sm text-white text-center tracking-widest placeholder-gray-600 focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="button"
-            id="verifyCodeBtn"
-            onclick="verifySmsCode()"
-            class="w-full py-3 theme-btn-primary text-sm font-bold shadow-lg hover:brightness-110 active:scale-[0.99] transition"
-          >
-            인증번호 확인 및 입장
-          </button>
-        </div>
-
-        <div id="recaptcha-container" class="mt-3 flex justify-center"></div>
-
-        <p id="authErrorMsg" class="hidden mt-3 text-xs text-rose-400 font-medium bg-rose-950/40 border border-rose-800/40 rounded-lg px-3 py-2"></p>
+        <p id="authErrorMsg" class="hidden mt-3 text-xs text-rose-400 font-medium bg-rose-950/40 border border-rose-800/40 rounded-lg px-3 py-2 text-left"></p>
       </div>
     </section>
 
@@ -466,6 +408,7 @@
           </div>
         </div>
 
+        <!-- 하단 버튼 바: 전체 투표수 초기화 / 로그 보기(2차 비번) / 닫기 -->
         <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <button onclick="resetAllVotes()" class="text-xs text-rose-400 hover:text-rose-300 underline">
@@ -473,7 +416,7 @@
             </button>
             <button onclick="openVoterLogSection()" class="px-3 py-1.5 rounded-xl theme-btn-soft text-xs font-bold hover:brightness-110 transition flex items-center gap-1">
               <span>🔒</span>
-              <span>투표 로그 보기</span>
+              <span>완료</span>
             </button>
           </div>
           <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-semibold text-gray-200 hover:bg-white/15">
@@ -482,13 +425,13 @@
         </div>
       </div>
 
-      <!-- 2차 비밀번호 인증 뷰 (투표 로그 전용) -->
+      <!-- 2차 비밀번호 인증 뷰 (인증 계정 투표 로그 전용) -->
       <div id="adminLogPinView" class="hidden py-5 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold theme-accent-text">2차 보안 인증 (투표 로그 열람)</span>
           <button onclick="backToAdminPanel()" class="text-xs text-gray-400 hover:text-white">← 대시보드로</button>
         </div>
-        <p class="text-xs text-gray-400">인증 번호별 투표 내역을 확인하려면 2차 비밀번호 4자리를 입력하세요.</p>
+        <p class="text-xs text-gray-400">인증 계정별 투표 내역을 확인하려면 2차 비밀번호 4자리를 입력하세요.</p>
         <div class="flex gap-2">
           <input
             type="password"
@@ -507,12 +450,12 @@
         <p id="adminLogPinError" class="hidden text-xs text-rose-400">2차 비밀번호가 일치하지 않습니다.</p>
       </div>
 
-      <!-- 참여자 투표 로그 전용 창 -->
+      <!-- 인증 계정 투표 로그 전용 창 -->
       <div id="adminLogView" class="hidden py-4 space-y-4">
         <div class="flex items-center justify-between">
           <div>
-            <h4 class="text-sm font-bold text-white">인증 번호 투표 로그</h4>
-            <p class="text-[11px] text-gray-400 mt-0.5">아이디(이름) · 인증 전화번호별 투표 현황 및 개별 취소</p>
+            <h4 class="text-sm font-bold text-white">인증 계정 투표 로그</h4>
+            <p class="text-[11px] text-gray-400 mt-0.5">Google 인증 계정별 투표 현황 및 개별 취소</p>
           </div>
           <span id="adminUserCountBadge" class="px-2.5 py-1 rounded-lg theme-btn-soft text-xs font-bold">0명</span>
         </div>
@@ -538,7 +481,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getDatabase, ref, onValue, set, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
@@ -559,9 +502,9 @@
       "https://best-of-best-fe5bc.firebaseio.com"
     ].filter(Boolean);
 
-    const ADMIN_PIN = "1234";
+    const ADMIN_PIN = "2026";
     const LOG_SECOND_PIN = "0503";
-    const STORAGE_KEY_STATE = "bob_concert_vote_state_verified_phone_v1";
+    const STORAGE_KEY_STATE = "bob_concert_vote_state_google_v1";
 
     const THEMES = [
       { id: "purple", label: "퍼플", fullName: "퍼플 스테이지", styleDesc: "스테이지 글로우 스타일" },
@@ -580,7 +523,7 @@
     let appState = {
       theme: "purple",
       stages: [...defaultStages],
-      users: {}, // key: phoneDigits (예: 01012345678) -> { name, phone, votedStageId }
+      users: {},
       showResults: true,
       deadline: {
         status: "none",
@@ -589,57 +532,13 @@
       }
     };
 
-    let currentUser = null; // { key, name, phone }
-    let pendingAuthPayload = null; // { key, name, phone, e164 }
-    let confirmationResultObj = null;
-    let recaptchaVerifierObj = null;
+    let currentUser = null;
     let isAdminUnlocked = false;
     let isLogUnlocked = false;
     let auth = null;
+    let googleProvider = null;
     let db = null;
     let useFirebase = false;
-
-    window.formatPhoneInput = function(el) {
-      const digits = el.value.replace(/[^0-9]/g, "").slice(0, 11);
-      if (digits.length <= 3) {
-        el.value = digits;
-      } else if (digits.length <= 7) {
-        el.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
-      } else {
-        el.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
-      }
-    };
-
-    function toKoreanDigits(e164) {
-      const digits = String(e164 || "").replace(/[^0-9]/g, "");
-      if (digits.startsWith("82")) {
-        return "0" + digits.slice(2);
-      }
-      return digits;
-    }
-
-    function normalizePhoneE164(raw) {
-      const digits = String(raw || "").replace(/[^0-9]/g, "");
-      if (digits.length < 10 || digits.length > 11) return null;
-      if (digits.startsWith("82")) {
-        return "+" + digits;
-      }
-      if (digits.startsWith("0")) {
-        return "+82" + digits.slice(1);
-      }
-      return "+82" + digits;
-    }
-
-    function formatDisplayPhone(digits) {
-      const clean = String(digits || "").replace(/[^0-9]/g, "");
-      if (clean.length === 11) {
-        return `${clean.slice(0, 3)}-${clean.slice(3, 7)}-${clean.slice(7)}`;
-      }
-      if (clean.length === 10) {
-        return `${clean.slice(0, 3)}-${clean.slice(3, 6)}-${clean.slice(6)}`;
-      }
-      return clean;
-    }
 
     function updateThemeButtonLockUI() {
       const btn = document.getElementById("themeToggleBtn");
@@ -732,16 +631,6 @@
       }
     }
 
-    function ensureRecaptcha() {
-      if (!auth) return null;
-      if (!recaptchaVerifierObj) {
-        recaptchaVerifierObj = new RecaptchaVerifier(auth, "recaptcha-container", {
-          size: "invisible"
-        });
-      }
-      return recaptchaVerifierObj;
-    }
-
     async function initFirebaseAndAuth() {
       const app = initializeApp(firebaseConfig);
       try {
@@ -749,18 +638,37 @@
       } catch (_) {}
 
       auth = getAuth(app);
+      googleProvider = new GoogleAuthProvider();
+      googleProvider.setCustomParameters({ prompt: "select_account" });
 
-      onAuthStateChanged(auth, (user) => {
-        if (user && user.phoneNumber) {
-          const phoneDigits = toKoreanDigits(user.phoneNumber);
-          const existing = appState.users[phoneDigits];
-          const preferredName = pendingAuthPayload?.name || existing?.name || `관객(${phoneDigits.slice(-4)})`;
-
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const displayLabel = user.displayName || (user.email ? user.email.split("@")[0] : "관객");
           currentUser = {
-            key: phoneDigits,
-            name: preferredName,
-            phone: formatDisplayPhone(phoneDigits)
+            uid: user.uid,
+            name: displayLabel,
+            email: user.email || ""
           };
+
+          const existing = appState.users[user.uid];
+          if (!existing) {
+            const newUserRecord = {
+              name: currentUser.name,
+              email: currentUser.email,
+              votedStageId: null
+            };
+            appState.users[user.uid] = newUserRecord;
+            if (useFirebase && db) {
+              try {
+                await update(ref(db, "bestOfBestVote"), {
+                  [`users/${user.uid}`]: newUserRecord
+                });
+              } catch (e) {
+                console.warn("사용자 정보 초기 저장 예외:", e);
+              }
+            }
+            saveToLocal();
+          }
         } else {
           currentUser = null;
         }
@@ -791,9 +699,6 @@
                 showResults: typeof data.showResults === "boolean" ? data.showResults : true,
                 deadline: normalizeDeadline(data.deadline)
               };
-              if (currentUser && appState.users[currentUser.key]?.name) {
-                currentUser.name = appState.users[currentUser.key].name;
-              }
               applyThemeById(appState.theme);
               saveToLocal();
               renderAll();
@@ -834,38 +739,12 @@
       }
     }
 
-    window.sendSmsCode = async function() {
+    window.handleGoogleLogin = async function() {
       const errorEl = document.getElementById("authErrorMsg");
-      const btn = document.getElementById("sendCodeBtn");
+      const btn = document.getElementById("googleLoginBtn");
       errorEl.classList.add("hidden");
 
-      const name = document.getElementById("loginNameInput").value.trim();
-      const rawPhone = document.getElementById("loginPhoneInput").value;
-      const phoneDigits = rawPhone.replace(/[^0-9]/g, "");
-      const e164 = normalizePhoneE164(rawPhone);
-
-      if (!name) {
-        errorEl.textContent = "아이디(이름)를 입력해주세요.";
-        errorEl.classList.remove("hidden");
-        document.getElementById("loginNameInput").focus();
-        return;
-      }
-
-      if (!e164 || phoneDigits.length < 10) {
-        errorEl.textContent = "비밀번호로 사용할 올바른 전화번호(10~11자리)를 입력해주세요.";
-        errorEl.classList.remove("hidden");
-        document.getElementById("loginPhoneInput").focus();
-        return;
-      }
-
-      const existing = appState.users[phoneDigits];
-      if (existing && existing.name && existing.name !== name) {
-        errorEl.textContent = `이미 다른 이름(${existing.name})으로 등록된 전화번호입니다. 처음 등록한 이름과 전화번호를 입력해주세요.`;
-        errorEl.classList.remove("hidden");
-        return;
-      }
-
-      if (!auth) {
+      if (!auth || !googleProvider) {
         errorEl.textContent = "인증 모듈이 아직 초기화되지 않았습니다. 잠시 후 다시 시도해주세요.";
         errorEl.classList.remove("hidden");
         return;
@@ -874,101 +753,24 @@
       btn.disabled = true;
       btn.classList.add("opacity-70");
       try {
-        const verifier = ensureRecaptcha();
-        confirmationResultObj = await signInWithPhoneNumber(auth, e164, verifier);
-        pendingAuthPayload = {
-          key: phoneDigits,
-          name: name,
-          phone: formatDisplayPhone(phoneDigits),
-          e164: e164
-        };
-        document.getElementById("sentPhoneLabel").textContent = `${name} · ${pendingAuthPayload.phone}로 인증번호 발송됨`;
-        document.getElementById("phoneStepInput").classList.add("hidden");
-        document.getElementById("phoneStepVerify").classList.remove("hidden");
-        document.getElementById("smsCodeInput").value = "";
-        setTimeout(() => document.getElementById("smsCodeInput").focus(), 50);
-        showToast("인증번호가 발송되었습니다!");
+        const result = await signInWithPopup(auth, googleProvider);
+        const u = result.user;
+        const label = u.displayName || (u.email ? u.email.split("@")[0] : "관객");
+        showToast(`${label}님, Google 계정으로 입장했습니다!`);
       } catch (err) {
-        console.error("SMS 발송 오류:", err);
-        let msg = "인증번호 발송에 실패했습니다. Firebase 콘솔에서 전화번호 로그인이 사용 설정되어 있는지 확인해주세요.";
-        if (err.code === "auth/invalid-phone-number") {
-          msg = "전화번호 형식이 올바르지 않습니다.";
-        } else if (err.code === "auth/too-many-requests") {
-          msg = "요청 횟수가 많습니다. 잠시 후 다시 시도하거나 Firebase 테스트 번호를 이용해주세요.";
+        console.error("Google 로그인 오류:", err);
+        let msg = "Google 로그인에 실패했습니다. Firebase 콘솔에서 Google 로그인이 활성화되어 있는지 확인해주세요.";
+        if (err.code === "auth/popup-closed-by-user") {
+          msg = "로그인 창이 닫혔습니다. 다시 시도해주세요.";
+        } else if (err.code === "auth/unauthorized-domain") {
+          msg = "현재 접속 주소(도메인)가 Firebase 승인된 도메인에 등록되어 있지 않습니다.";
         }
         errorEl.textContent = msg;
         errorEl.classList.remove("hidden");
-        if (recaptchaVerifierObj) {
-          try { recaptchaVerifierObj.clear(); } catch (_) {}
-          recaptchaVerifierObj = null;
-        }
       } finally {
         btn.disabled = false;
         btn.classList.remove("opacity-70");
       }
-    };
-
-    window.verifySmsCode = async function() {
-      const errorEl = document.getElementById("authErrorMsg");
-      const btn = document.getElementById("verifyCodeBtn");
-      errorEl.classList.add("hidden");
-
-      const code = document.getElementById("smsCodeInput").value.trim();
-      if (!confirmationResultObj || code.length < 6) {
-        errorEl.textContent = "6자리 인증번호를 입력해주세요.";
-        errorEl.classList.remove("hidden");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.classList.add("opacity-70");
-      try {
-        const cred = await confirmationResultObj.confirm(code);
-        const verifiedDigits = toKoreanDigits(cred.user.phoneNumber);
-        const name = pendingAuthPayload?.name || document.getElementById("loginNameInput").value.trim() || `관객(${verifiedDigits.slice(-4)})`;
-        const formattedPhone = formatDisplayPhone(verifiedDigits);
-
-        currentUser = {
-          key: verifiedDigits,
-          name: name,
-          phone: formattedPhone
-        };
-
-        if (!appState.users[verifiedDigits]) {
-          appState.users[verifiedDigits] = {
-            name: name,
-            phone: formattedPhone,
-            votedStageId: null
-          };
-        } else {
-          appState.users[verifiedDigits].name = name;
-          appState.users[verifiedDigits].phone = formattedPhone;
-        }
-
-        await syncPatch({
-          [`users/${verifiedDigits}`]: appState.users[verifiedDigits]
-        });
-
-        confirmationResultObj = null;
-        pendingAuthPayload = null;
-        resetPhoneAuthStep();
-        showToast(`${name}님, 실번호 인증이 완료되었습니다!`);
-      } catch (err) {
-        console.error("인증번호 확인 오류:", err);
-        errorEl.textContent = "인증번호가 일치하지 않거나 만료되었습니다. 다시 확인해주세요.";
-        errorEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.classList.remove("opacity-70");
-      }
-    };
-
-    window.resetPhoneAuthStep = function() {
-      confirmationResultObj = null;
-      pendingAuthPayload = null;
-      document.getElementById("phoneStepVerify").classList.add("hidden");
-      document.getElementById("phoneStepInput").classList.remove("hidden");
-      document.getElementById("authErrorMsg").classList.add("hidden");
     };
 
     window.handleLogoutClick = async function() {
@@ -977,7 +779,6 @@
           await signOut(auth);
         }
         currentUser = null;
-        resetPhoneAuthStep();
         renderAll();
         showToast("로그아웃 되었습니다.");
       } catch (e) {
@@ -1159,7 +960,7 @@
       const userBadgeBtn = document.getElementById("userBadgeBtn");
       const bottomStatusBar = document.getElementById("bottomStatusBar");
 
-      if (currentUser && currentUser.key) {
+      if (currentUser && currentUser.uid) {
         authSection.classList.add("hidden");
         voteSection.classList.remove("hidden");
         userBadgeBtn.classList.remove("hidden");
@@ -1169,7 +970,7 @@
         document.getElementById("headerUserName").textContent = `${currentUser.name}님`;
         document.getElementById("bottomUserLabel").textContent = `${currentUser.name}님`;
 
-        const myVoteId = appState.users[currentUser.key]?.votedStageId || null;
+        const myVoteId = appState.users[currentUser.uid]?.votedStageId || null;
         const myStage = appState.stages.find(s => s.id === myVoteId);
         const bottomStatusText = document.getElementById("bottomStatusText");
         const bottomVoteChip = document.getElementById("bottomVoteChip");
@@ -1200,7 +1001,7 @@
 
       document.getElementById("stageCountLabel").textContent = `총 ${appState.stages.length}팀`;
       const container = document.getElementById("stageListContainer");
-      const myVotedId = currentUser ? appState.users[currentUser.key]?.votedStageId : null;
+      const myVotedId = currentUser ? appState.users[currentUser.uid]?.votedStageId : null;
 
       container.innerHTML = appState.stages.map((stage) => {
         const voteCount = counts[stage.id] || 0;
@@ -1309,21 +1110,20 @@
       document.getElementById("adminUserCountBadge").textContent = `${entries.length}명`;
       const logList = document.getElementById("adminVoterLogList");
       if (entries.length === 0) {
-        logList.innerHTML = `<p class="text-[11px] text-gray-500 py-4 text-center">아직 실번호 인증한 참여자가 없습니다.</p>`;
+        logList.innerHTML = `<p class="text-[11px] text-gray-500 py-4 text-center">아직 Google 로그인한 참여자가 없습니다.</p>`;
       } else {
-        logList.innerHTML = entries.map(([phoneKey, uData]) => {
+        logList.innerHTML = entries.map(([uid, uData]) => {
           const st = appState.stages.find(s => s.id === uData?.votedStageId);
-          const phoneText = uData?.phone || formatDisplayPhone(phoneKey);
           return `
             <div class="theme-sub-box px-3 py-2.5 flex items-center justify-between gap-2 text-[11px]">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-bold text-white truncate">${escapeHtml(uData?.name || "관객")}</span>
-                  <span class="text-gray-400 truncate">${escapeHtml(phoneText)}</span>
+                  <span class="font-bold text-white truncate">${escapeHtml(uData?.name || uid.slice(-6))}</span>
+                  ${uData?.email ? `<span class="text-gray-500 truncate">${escapeHtml(uData.email)}</span>` : ""}
                 </div>
                 <span class="block text-gray-400 truncate mt-0.5">${st ? `✓ ${escapeHtml(st.team)} · ${escapeHtml(st.song)}` : "미투표"}</span>
               </div>
-              ${st ? `<button onclick="clearSingleUserVote('${escapeHtml(phoneKey)}')" class="px-2.5 py-1 rounded-lg bg-rose-950/70 text-rose-300 border border-rose-700/40 font-semibold shrink-0 hover:bg-rose-900/60 transition">표 취소</button>` : ""}
+              ${st ? `<button onclick="clearSingleUserVote('${escapeHtml(uid)}')" class="px-2.5 py-1 rounded-lg bg-rose-950/70 text-rose-300 border border-rose-700/40 font-semibold shrink-0 hover:bg-rose-900/60 transition">표 취소</button>` : ""}
             </div>
           `;
         }).join("");
@@ -1347,7 +1147,7 @@
         titleEl.textContent = "투표 로그 2차 인증";
         document.getElementById("adminLogPinView").classList.remove("hidden");
       } else if (viewName === "log") {
-        titleEl.textContent = "인증 번호 투표 로그";
+        titleEl.textContent = "인증 계정 투표 로그";
         document.getElementById("adminLogView").classList.remove("hidden");
       }
     }
@@ -1382,11 +1182,11 @@
       renderAll();
     };
 
-    window.clearSingleUserVote = async function(targetKey) {
-      if (!appState.users[targetKey]) return;
-      appState.users[targetKey].votedStageId = null;
-      await syncPatch({ [`users/${targetKey}/votedStageId`]: null });
-      showToast("해당 참여자의 투표가 취소되었습니다.");
+    window.clearSingleUserVote = async function(targetUid) {
+      if (!appState.users[targetUid]) return;
+      appState.users[targetUid].votedStageId = null;
+      await syncPatch({ [`users/${targetUid}/votedStageId`]: null });
+      showToast("해당 계정의 투표가 취소되었습니다.");
     };
 
     window.castVote = async function(stageId) {
@@ -1395,34 +1195,34 @@
         return;
       }
 
-      if (!currentUser || !currentUser.key) {
-        showToast("먼저 이름과 전화번호 문자인증을 완료해주세요.");
+      if (!currentUser || !currentUser.uid) {
+        showToast("먼저 Google 계정으로 로그인해주세요.");
         return;
       }
 
-      const key = currentUser.key;
-      if (!appState.users[key]) {
-        appState.users[key] = {
+      const uid = currentUser.uid;
+      if (!appState.users[uid]) {
+        appState.users[uid] = {
           name: currentUser.name,
-          phone: currentUser.phone,
+          email: currentUser.email,
           votedStageId: null
         };
       }
 
-      const prevVote = appState.users[key].votedStageId;
+      const prevVote = appState.users[uid].votedStageId;
       if (prevVote === stageId) {
         showToast("이미 해당 무대에 투표하셨습니다.");
         return;
       }
 
-      appState.users[key].name = currentUser.name;
-      appState.users[key].phone = currentUser.phone;
-      appState.users[key].votedStageId = stageId;
+      appState.users[uid].name = currentUser.name;
+      appState.users[uid].email = currentUser.email;
+      appState.users[uid].votedStageId = stageId;
 
       await syncPatch({
-        [`users/${key}/name`]: currentUser.name,
-        [`users/${key}/phone`]: currentUser.phone,
-        [`users/${key}/votedStageId`]: stageId
+        [`users/${uid}/name`]: currentUser.name,
+        [`users/${uid}/email`]: currentUser.email,
+        [`users/${uid}/votedStageId`]: stageId
       });
       showToast("소중한 한 표가 실시간으로 반영되었습니다!");
     };
@@ -1561,8 +1361,8 @@
     };
 
     window.resetAllVotes = async function() {
-      Object.keys(appState.users).forEach(k => {
-        appState.users[k].votedStageId = null;
+      Object.keys(appState.users).forEach(uid => {
+        appState.users[uid].votedStageId = null;
       });
       await syncFullState();
       showToast("모든 투표 내역이 초기화되었습니다.");
